@@ -47,6 +47,10 @@ def build_daily_cards(programme: dict[str, Any]) -> list[dict[str, Any]]:
                     "budget_da": _round(day.get("totaux_par_repas", {}).get(meal_key, {}).get("prix_estime_DA")),
                     "calories": _round(day.get("totaux_par_repas", {}).get(meal_key, {}).get("calories")),
                     "items_count": len(items),
+                    "items": [
+                        {"option_id": item.get("food_id"), "nom": item.get("nom"), "categorie": item.get("categorie")}
+                        for item in items
+                    ],
                 }
             )
         cards.append(

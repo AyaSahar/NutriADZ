@@ -51,16 +51,6 @@ def _normalize_food(food: dict[str, Any]) -> dict[str, Any]:
     normalized["categorie_normalisee"] = _normalize_category(normalized.get("categorie", ""))
     normalized["repas"] = [_normalize_text(r) for r in normalized.get("repas", [])]
 
-    corrections = {
-        "lentilles": {"fibres_100g": 10.7},
-        "pois_chiches": {"fibres_100g": 17.4},
-        "pasteque": {"glucides_100g": 7.6, "fibres_100g": 0.4},
-        "haricots_rouges": {"fibres_100g": 6.4},
-        "farine_ble": {"fibres_100g": 2.7},
-        "oeufs": {"food_id": "oeufs"},
-    }
-    if normalized["food_id"] in corrections:
-        normalized.update(corrections[normalized["food_id"]])
     if normalized["food_id"] == "ufs":
         normalized["food_id"] = "oeufs"
     return normalized
@@ -182,23 +172,102 @@ def detecter_role_aliment(aliment: dict[str, Any]) -> str:
     return "autre"
 
 
-def calcul_calories(age: int, poids: float, taille: float, sexe: str, activite: str, type_travail: str = "bureau", objectif: str = "maintien") -> float:
-    sexe_normalise = _normalize_text(sexe)
-    if sexe_normalise == "homme":
+GOAL_ADJUSTMENT_KCAL = {
+    "perte_de_poids": -350.0,
+    "perte de poids": -350.0,
+    "maigrir": -350.0,
+    "prise_de_masse": 250.0,
+    "prise de masse": 250.0,
+}
+
+
+def calcul_depense_energetique(age: int, poids: float, taille: float, sexe: str, activite: str, type_travail: str = "bureau") -> float:
+    """Maintenance energy (TDEE): Mifflin-St Jeor basal rate x activity factor."""
+    if _normalize_text(sexe) == "homme":
         mb = 10 * poids + 6.25 * taille - 5 * age + 5
     else:
         mb = 10 * poids + 6.25 * taille - 5 * age - 161
+    return round(mb * _activity_factor(activite, type_travail), 1)
 
-    facteur = _activity_factor(activite, type_travail)
-    total = mb * facteur
 
-    objectif_normalise = _normalize_text(objectif)
-    if objectif_normalise in {"perte_de_poids", "perte de poids", "maigrir"}:
-        total -= 350
-    elif objectif_normalise in {"prise_de_masse", "prise de masse"}:
-        total += 250
+def ajustement_objectif(objectif: str) -> float:
+    return GOAL_ADJUSTMENT_KCAL.get(_normalize_text(objectif), 0.0)
 
-    return round(max(total, 1200), 1)
+
+def calcul_calories(
+    age: int,
+    poids: float,
+    taille: float,
+    sexe: str,
+    activite: str,
+    type_travail: str = "bureau",
+    objectif: str = "maintien",
+    depense_override: float | None = None,
+) -> float:
+    """Daily calorie target = maintenance energy + goal adjustment.
+
+    depense_override lets the adaptive estimator (adaptive.py) replace the
+    population formula with the user's own measured maintenance energy.
+    """
+    depense = depense_override if depense_override else calcul_depense_energetique(age, poids, taille, sexe, activite, type_travail)
+    return round(max(depense + ajustement_objectif(objectif), 1200), 1)
+
+
+def calcul_cibles_nutritionnelles(profil: dict[str, Any], macros: dict[str, Any]) -> dict[str, Any]:
+    """Nutrient-based limits and targets the optimizer enforces day by day.
+
+    Sources: WHO/EFSA dietary reference values, KDIGO (kidney disease),
+    DASH (hypertension), ESC/EAS (dyslipidemia), ADA (diabetes).
+    """
+    maladies = profil.get("maladies", [])
+    antecedents = profil.get("antecedents", [])
+    sexe = _normalize_text(profil.get("sexe"))
+    age = int(profil.get("age") or 40)
+    poids = float(profil.get("poids") or 70)
+    calories = float(macros["calories_jour"])
+
+    femme_fertile = sexe == "femme" and age < 51
+    cibles: dict[str, Any] = {
+        "fibres_min_g": float(macros["fibres_g"]),
+        "sodium_max_mg": float(macros["sodium_max_mg"]),
+        "sucres_ajoutes_max_g": float(macros["sucre_ajoute_max_g"]),
+        "satures_max_g": round(calories * 0.10 / 9, 1),
+        "cholesterol_max_mg": 300.0,
+        "fer_min_mg": 16.0 if femme_fertile else 11.0,
+        "calcium_min_mg": 1000.0 if age < 51 else 1200.0,
+        "vitamine_c_min_mg": 90.0 if sexe == "homme" else 75.0,
+        "potassium_min_mg": 3000.0,
+        "potassium_max_mg": None,
+        "phosphore_max_mg": None,
+        "proteines_max_g": None,
+        "charge_glycemique_max": None,
+        "sel_reduit": False,
+        "priorites": [],
+    }
+
+    if "hypertension" in maladies or "cardiovasculaire" in antecedents or "insuffisance_renale" in maladies:
+        cibles["sel_reduit"] = True
+    if "hypertension" in maladies:
+        cibles["potassium_min_mg"] = 3500.0
+        cibles["priorites"].append("potassium")
+    if "cholesterol" in maladies or "cardiovasculaire" in antecedents:
+        cibles["satures_max_g"] = round(calories * 0.07 / 9, 1)
+        cibles["cholesterol_max_mg"] = 200.0
+    if "diabete" in maladies:
+        cibles["charge_glycemique_max"] = 100.0
+    elif "diabete_familial" in antecedents:
+        cibles["charge_glycemique_max"] = 120.0
+    if "anemie" in maladies:
+        cibles["fer_min_mg"] = round(cibles["fer_min_mg"] * 1.3, 1)
+        cibles["priorites"].append("fer")
+    if "insuffisance_renale" in maladies:
+        cibles["potassium_min_mg"] = 0.0
+        cibles["potassium_max_mg"] = 2400.0
+        cibles["phosphore_max_mg"] = 1000.0
+        cibles["proteines_max_g"] = round(0.8 * poids, 1)
+        cibles["calcium_min_mg"] = 800.0
+        cibles["priorites"].append("rein")
+    return cibles
 
 
 def calcul_macros(calories: float, maladies: list[str], antecedents: list[str] | None = None, objectif: str = "maintien") -> dict[str, Any]:
@@ -268,41 +337,39 @@ def calcul_macros(calories: float, maladies: list[str], antecedents: list[str] |
 
 
 def _exclude_for_medical_reason(aliment: dict[str, Any], maladies: list[str], antecedents: list[str] | None = None) -> tuple[bool, list[str]]:
+    """Food-level exclusions, kept only for foods unsuitable in ANY portion.
+
+    Quantity-dependent rules (total sodium, protein, potassium, phosphorus,
+    saturated fat, glycemic load...) are enforced per day by the optimizer
+    through calcul_cibles_nutritionnelles(), which is both safer and less
+    restrictive than banning whole food families.
+    """
     raisons = []
     antecedents = antecedents or []
     index_glycemique = float(aliment.get("index_glycemique", 0) or 0)
     glucides = float(aliment.get("glucides_100g", 0) or 0)
     fibres = float(aliment.get("fibres_100g", 0) or 0)
     sodium = float(aliment.get("sodium_100g", 0) or 0)
-    lipides = float(aliment.get("lipides_100g", 0) or 0)
-    calories = float(aliment.get("calories_100g", 0) or 0)
-    categorie = aliment.get("categorie_normalisee", "")
+    sucres = float(aliment.get("sucres_100g", 0) or 0)
+    potassium = float(aliment.get("potassium_100g", 0) or 0)
 
     if "diabete" in maladies:
         if index_glycemique > 70:
             raisons.append("IG trop élevé")
         if glucides > 60 and fibres < 3:
             raisons.append("trop riche en glucides rapides")
+        if sucres > 50:
+            raisons.append("sucre concentré")
 
-    if "hypertension" in maladies and sodium > 400:
-        raisons.append("sodium trop élevé")
-
-    if "cholesterol" in maladies and lipides > 20 and categorie in {"viande", "produit_laitier"}:
-        raisons.append("trop gras pour un profil cholestérol")
+    if ("hypertension" in maladies or "cardiovasculaire" in antecedents) and sodium > 800:
+        raisons.append("aliment très salé")
 
     if "insuffisance_renale" in maladies:
-        if float(aliment.get("proteines_100g", 0) or 0) > 20:
-            raisons.append("protéines trop élevées")
-        if sodium > 200:
-            raisons.append("sodium trop élevé")
+        if sodium > 600:
+            raisons.append("aliment très salé")
+        if potassium > 1000:
+            raisons.append("potassium très élevé")
 
-    if "obesite" in maladies and calories > 450 and fibres < 2:
-        raisons.append("densité calorique trop forte")
-
-    if "cardiovasculaire" in antecedents and sodium > 320:
-        raisons.append("trop salé pour un antécédent cardiovasculaire")
-    if "cardiovasculaire" in antecedents and lipides > 25 and categorie in {"viande", "produit_laitier"}:
-        raisons.append("trop gras pour un antécédent cardiovasculaire")
     if "diabete_familial" in antecedents and index_glycemique > 78:
         raisons.append("charge glycémique préventivement défavorable")
 
@@ -524,9 +591,18 @@ def build_health_insights(profil: dict[str, Any], macros: dict[str, Any], budget
     }
 
 
-def analyser_profil(profil: dict[str, Any]) -> dict[str, Any]:
+def analyser_profil(profil: dict[str, Any], estimation_energie: dict[str, Any] | None = None) -> dict[str, Any]:
+    """estimation_energie: optional output of adaptive.estimer_depense_energetique()."""
     profil_normalise = normaliser_profil(profil)
     budget_journalier, budget_hebdo, budget_mensuel = _extraire_budget(profil)
+
+    depense_formule = calcul_depense_energetique(
+        profil_normalise["age"], profil_normalise["poids"], profil_normalise["taille"],
+        profil_normalise["sexe"], profil_normalise["activite"], profil_normalise["type_travail"],
+    )
+    depense_override = None
+    if estimation_energie and estimation_energie.get("utilisable"):
+        depense_override = float(estimation_energie["depense_estimee_kcal"])
 
     calories = calcul_calories(
         age=profil_normalise["age"],
@@ -536,6 +612,7 @@ def analyser_profil(profil: dict[str, Any]) -> dict[str, Any]:
         activite=profil_normalise["activite"],
         type_travail=profil_normalise["type_travail"],
         objectif=profil_normalise["objectif"],
+        depense_override=depense_override,
     )
     macros = calcul_macros(
         calories,
@@ -543,6 +620,13 @@ def analyser_profil(profil: dict[str, Any]) -> dict[str, Any]:
         antecedents=profil_normalise["antecedents"],
         objectif=profil_normalise["objectif"],
     )
+    if "insuffisance_renale" in profil_normalise["maladies"]:
+        plafond = round(0.8 * profil_normalise["poids"], 1)
+        if macros["proteines_g"] > plafond:
+            # keep the energy target: calories removed from protein go to carbohydrates
+            macros["glucides_g"] = round(macros["glucides_g"] + (macros["proteines_g"] - plafond), 1)
+            macros["proteines_g"] = plafond
+    cibles = calcul_cibles_nutritionnelles(profil_normalise, macros)
     aliments_ok, aliments_exclus = filtrer_aliments(ALIMENTS, profil_normalise)
     insights = build_health_insights(profil_normalise, macros, budget_journalier, budget_hebdo)
 
@@ -550,6 +634,14 @@ def analyser_profil(profil: dict[str, Any]) -> dict[str, Any]:
         "profil": profil_normalise,
         "calories_journalieres": calories,
         "macros": macros,
+        "cibles": cibles,
+        "energie": {
+            "methode": "adaptative" if depense_override else "formule_mifflin_st_jeor",
+            "depense_formule_kcal": depense_formule,
+            "depense_retenue_kcal": depense_override or depense_formule,
+            "ajustement_objectif_kcal": ajustement_objectif(profil_normalise["objectif"]),
+            "estimation": estimation_energie,
+        },
         "budget_journalier": budget_journalier,
         "budget_hebdomadaire": budget_hebdo,
         "budget_mensuel": budget_mensuel,

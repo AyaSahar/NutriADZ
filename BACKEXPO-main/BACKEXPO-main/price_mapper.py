@@ -79,6 +79,7 @@ def _apply_city_multiplier(price: float, city: str | None) -> float:
 
 FOOD_NAME_BY_ID: dict[str, str] = {}
 FOOD_CATEGORY_BY_ID: dict[str, str] = {}
+FOOD_REFERENCE_PRICE_BY_ID: dict[str, float] = {}
 FOOD_ID_BY_NUMERIC_ID: dict[int, str] = {}
 for food in FOODS:
     food_id = _normalize_food_id(food.get("food_id") or food.get("id") or food.get("nom"))
@@ -86,6 +87,8 @@ for food in FOODS:
         food_id = "oeufs"
     FOOD_NAME_BY_ID[food_id] = food.get("nom", food_id.replace("_", " ").title())
     FOOD_CATEGORY_BY_ID[food_id] = _normalize_text(food.get("categorie", ""))
+    if food.get("prix_ref_DA_kg"):
+        FOOD_REFERENCE_PRICE_BY_ID[food_id] = float(food["prix_ref_DA_kg"])
     if isinstance(food.get("id"), int):
         FOOD_ID_BY_NUMERIC_ID[food["id"]] = food_id
 
@@ -110,7 +113,9 @@ MARKET_ONLY = {
     "concombre", "aubergines", "poivrons_rouges", "poivrons_verts", "laitue", "navet",
     "celeri", "potiron", "pommes", "bananes", "oranges", "grenade", "pasteque",
     "merlan", "sardines", "anchois", "oeufs", "poulet_blanc", "poulet_cuisse", "boeuf",
-    "filet_boeuf", "agneau_hache", "frik"
+    "filet_boeuf", "agneau_hache", "frik", "boeuf_hache", "haricots_verts", "chou_fleur", "chou",
+    "betterave", "fenouil", "maquereau", "brocoli", "abricots", "raisins", "melon", "poires", "fraises",
+    "peches", "citron", "foie_volaille", "persil", "coriandre", "piment_vert", "gombo", "artichauts",
 }
 
 
@@ -244,9 +249,38 @@ def _find_products_for_food(food_id: Any) -> list[dict]:
     return candidats
 
 
+# Processed products that share a keyword with a raw food ("lait" -> biscuit au lait,
+# "huile" -> thon à l'huile, "riz" -> chocolat riz soufflé) must never price the raw food.
+GENERIC_BANNED_KEYWORDS = [
+    "biscuit", "chocolat", "choco", "gaufrette", "gateau", "bonbon", "chips", "souffle",
+    "mayonnaise", "ficelle", "cake", "creme", "dessert", "boisson", "mini s",
+    "petit beurre", "chamia", "halwa", "gressini",
+]
+
+
+def _is_plausible_product(food_id: str, produit: dict) -> bool:
+    """Reject products in the wrong unit or with a price far from the food's reference price."""
+    unite = _normalize_text(produit.get("unite"))
+    if unite not in {"kg", "l"}:
+        return False
+    text = _normalize_text(f"{produit.get('food_id', '')} {produit.get('nom_produit', '')}")
+    if any(token in text for token in GENERIC_BANNED_KEYWORDS):
+        return False
+    if food_id != "thon" and "thon" in text:
+        return False
+    reference = FOOD_REFERENCE_PRICE_BY_ID.get(food_id)
+    if reference:
+        ratio = _unit_price(produit) / reference
+        if not 0.35 <= ratio <= 3.0:
+            return False
+    return True
+
+
 def _choose_best_product(food_id: str, produits: list[dict]) -> dict | None:
     scored = []
     for produit in produits:
+        if not _is_plausible_product(food_id, produit):
+            continue
         semantic = _semantic_score(food_id, produit)
         if semantic < 0:
             continue
@@ -265,6 +299,8 @@ def get_reference_price_per_unit(food_id: Any, food_category: str | None = None,
         baseline = HEALTHY_FALLBACK_PRICES[normalized]
     elif fallback is not None:
         baseline = fallback
+    elif normalized in FOOD_REFERENCE_PRICE_BY_ID:
+        baseline = FOOD_REFERENCE_PRICE_BY_ID[normalized]
     else:
         baseline = _default_price_by_food_category(food_category or FOOD_CATEGORY_BY_ID.get(normalized, ""))
 
@@ -313,7 +349,9 @@ def _estimation_fallback(food_id: Any, quantite_kg: float, display_name: str | N
         "nom_produit": nom,
         "format_achat": f"{round(float(quantite_kg), 3)} kg",
         "nb_unites": 1,
+        "quantite_utilisee_kg": round(float(quantite_kg), 3),
         "prix_total_DA": prix_total,
+        "prix_consomme_DA": prix_total,
         "supermarche": "Marché local",
         "date_maj": "—",
         "prix_estime": True,
@@ -336,6 +374,8 @@ def mapper_produit(food_id: Any, quantite_kg: float, display_name: str | None = 
 
     nb_unites = _calculer_nb_unites(meilleur, quantite_kg)
     prix_total = round(nb_unites * _apply_city_multiplier(float(meilleur.get("prix_DA") or 0), city))
+    # what the week actually consumes; the rest of the package stays in the pantry
+    prix_consomme = round(_apply_city_multiplier(_unit_price(meilleur), city) * float(quantite_kg))
 
     return {
         "food_id": normalized_food_id,
@@ -343,7 +383,9 @@ def mapper_produit(food_id: Any, quantite_kg: float, display_name: str | None = 
         "nom_produit": meilleur.get("nom_produit", display_name or normalized_food_id.replace("_", " ").title()),
         "format_achat": meilleur.get("format", "1 unité"),
         "nb_unites": nb_unites,
+        "quantite_utilisee_kg": round(float(quantite_kg), 3),
         "prix_total_DA": prix_total,
+        "prix_consomme_DA": prix_consomme,
         "supermarche": meilleur.get("supermarche", "Dataprix DZ"),
         "date_maj": meilleur.get("date_maj", "—"),
         "prix_estime": False,
@@ -397,12 +439,16 @@ def generer_liste_courses(plan_repas: list[dict], city: str | None = None) -> di
         groupes[label].append(produit)
 
     groupes = {k: sorted(v, key=lambda x: x["nom_produit"]) for k, v in groupes.items() if v}
-    total = sum(int(p.get("prix_total_DA", 0)) for p in produits_mappes)
+    total_achat = sum(int(p.get("prix_total_DA", 0)) for p in produits_mappes)
+    total = sum(int(p.get("prix_consomme_DA", p.get("prix_total_DA", 0))) for p in produits_mappes)
 
     return {
         "courses": groupes,
         "items": produits_mappes,
+        # total_DA = value of what the week consumes (packages are amortised over
+        # the weeks they last); total_achat_DA = till receipt for full packages.
         "total_DA": total,
+        "total_achat_DA": total_achat,
         "budget_semaine": total,
         "budget_mois": total * 4,
         "ville": city or "Alger",
@@ -427,7 +473,9 @@ def formater_liste_affichage(liste_courses: dict) -> str:
     total = liste_courses.get("total_DA", 0)
     mois = liste_courses.get("budget_mois", 0)
     lignes.append(f"Coefficient ville appliqué : × {coefficient}")
-    lignes.append(f"Total semaine estimé : {total} DA")
+    lignes.append(f"Total semaine estimé : {total} DA (consommé)")
+    if liste_courses.get("total_achat_DA", total) != total:
+        lignes.append(f"Achat en paquets entiers : {liste_courses['total_achat_DA']} DA (le reste reste au placard)")
     lignes.append(f"Budget mensuel       : {total} × 4 = {mois} DA")
     return "\n".join(lignes)
 

@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.coverage
+
+# Local data / secrets
+*.sqlite3
+.env
+
+# Office lock files
+~$*
+
+# Node / Expo
+node_modules/
+.expo/
+
+# benchmark CI output
+benchmark-ci/
