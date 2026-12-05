@@ -1,9 +1,11 @@
 import React, { useMemo, useState } from 'react';
 import {
   View, Text, StyleSheet, ScrollView,
-  StatusBar, SafeAreaView, TouchableOpacity,
+  StatusBar, SafeAreaView, TouchableOpacity, ActivityIndicator,
 } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { useAuth } from '../../context/AuthContext';
+import { postFeedback, postSwapMeal, FeedbackSignal } from '../../api/nutriClient';
 import { FRENCH_DAYS, SHORT_DAYS, mealKeyLabel, getMondayFirstIndex } from '../../utils/mealLabels';
 
 const COLORS = {
@@ -24,9 +26,26 @@ const TIME_COLORS: Record<string, string> = {
   collation_soir: '#DB2777',
 };
 
-type RepasRow = { meal_key: string; labels: string[]; budget_da?: number; calories?: number };
+type RepasItem = { option_id?: string; nom?: string; categorie?: string };
+type RepasRow = { meal_key: string; labels: string[]; budget_da?: number; calories?: number; items?: RepasItem[] };
 
-function MealCard({ meal }: { meal: RepasRow }) {
+const MAIN_CATEGORIES = new Set(['plat', 'petit_dejeuner', 'collation']);
+
+/** The dish the feedback is about: the main dish of the meal, or its first item. */
+function mainItem(meal: RepasRow): RepasItem | undefined {
+  const items = meal.items ?? [];
+  return items.find((it) => MAIN_CATEGORIES.has(String(it.categorie))) ?? items[0];
+}
+
+type MealCardProps = {
+  meal: RepasRow;
+  vote?: FeedbackSignal;
+  swapping: boolean;
+  onVote?: (signal: FeedbackSignal) => void;
+  onSwap?: () => void;
+};
+
+function MealCard({ meal, vote, swapping, onVote, onSwap }: MealCardProps) {
   const tag = TAG_PLANNED;
   const accent = TIME_COLORS[meal.meal_key] ?? COLORS.greenMid;
   const name = meal.labels?.join(', ') ?? 'Meal';
@@ -58,13 +77,83 @@ function MealCard({ meal }: { meal: RepasRow }) {
           </View>
         ) : null}
       </View>
+      {onVote || onSwap ? (
+        <View style={styles.actionsRow}>
+          {onVote ? (
+            <>
+              <TouchableOpacity
+                accessibilityLabel="I like this dish"
+                onPress={() => onVote('like')}
+                style={[styles.actionBtn, vote === 'like' && styles.actionBtnLike]}
+              >
+                <Ionicons name={vote === 'like' ? 'thumbs-up' : 'thumbs-up-outline'} size={16} color={vote === 'like' ? COLORS.white : COLORS.greenMid} />
+              </TouchableOpacity>
+              <TouchableOpacity
+                accessibilityLabel="I don't like this dish"
+                onPress={() => onVote('dislike')}
+                style={[styles.actionBtn, vote === 'dislike' && styles.actionBtnDislike]}
+              >
+                <Ionicons name={vote === 'dislike' ? 'thumbs-down' : 'thumbs-down-outline'} size={16} color={vote === 'dislike' ? COLORS.white : '#C1550A'} />
+              </TouchableOpacity>
+            </>
+          ) : null}
+          {onSwap ? (
+            <TouchableOpacity accessibilityLabel="Change this meal" onPress={onSwap} disabled={swapping} style={styles.swapBtn}>
+              {swapping ? (
+                <ActivityIndicator size="small" color={COLORS.greenMid} />
+              ) : (
+                <>
+                  <Ionicons name="refresh" size={14} color={COLORS.greenMid} />
+                  <Text style={styles.swapText}>Change</Text>
+                </>
+              )}
+            </TouchableOpacity>
+          ) : null}
+        </View>
+      ) : null}
     </View>
   );
 }
 
 export default function MealPlanScreen() {
-  const { mobileDashboard } = useAuth();
+  const { mobileDashboard, userId, signInFromPlan } = useAuth();
   const [activeDay, setActiveDay] = useState(getMondayFirstIndex());
+  const [votes, setVotes] = useState<Record<string, FeedbackSignal>>({});
+  const [swappingKey, setSwappingKey] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
+
+  const vote = async (meal: RepasRow, signal: FeedbackSignal) => {
+    const item = mainItem(meal);
+    if (!userId || !item?.option_id) return;
+    setVotes((v) => ({ ...v, [item.option_id as string]: signal }));
+    try {
+      await postFeedback(userId, item.option_id, signal, activeDay, meal.meal_key);
+      setNotice(signal === 'like' ? 'Noted — you will see more dishes like this.' : 'Noted — similar dishes will appear less often.');
+    } catch {
+      setVotes((v) => {
+        const next = { ...v };
+        delete next[item.option_id as string];
+        return next;
+      });
+      setNotice('Could not save your feedback. Check your connection.');
+    }
+  };
+
+  const swap = async (meal: RepasRow) => {
+    if (!userId) return;
+    const key = `${activeDay}-${meal.meal_key}`;
+    setSwappingKey(key);
+    setNotice(null);
+    try {
+      const res = await postSwapMeal(userId, activeDay, meal.meal_key);
+      signInFromPlan(userId, res.mobile);
+      setNotice(`${mealKeyLabel(meal.meal_key)}: ${res.apres.join(', ')}`);
+    } catch {
+      setNotice('No other meal fits your constraints for this slot.');
+    } finally {
+      setSwappingKey(null);
+    }
+  };
 
   const { dailyCards, weeklyTip } = useMemo(() => {
     const mobile = mobileDashboard as Record<string, unknown> | null;
@@ -139,8 +228,23 @@ export default function MealPlanScreen() {
         {repas.length === 0 ? (
           <Text style={styles.emptyText}>No meals for this day. Complete onboarding to generate a plan.</Text>
         ) : (
-          repas.map((meal, i) => <MealCard key={`${meal.meal_key}-${i}`} meal={meal} />)
+          repas.map((meal, i) => {
+            const item = mainItem(meal);
+            const canAct = Boolean(userId && item?.option_id);
+            return (
+              <MealCard
+                key={`${meal.meal_key}-${i}`}
+                meal={meal}
+                vote={item?.option_id ? votes[item.option_id] : undefined}
+                swapping={swappingKey === `${activeDay}-${meal.meal_key}`}
+                onVote={canAct ? (signal) => vote(meal, signal) : undefined}
+                onSwap={canAct ? () => swap(meal) : undefined}
+              />
+            );
+          })
         )}
+
+        {notice ? <Text style={styles.noticeText}>{notice}</Text> : null}
 
         <View style={styles.tipCard}>
           <View style={styles.tipIcon}>
@@ -195,6 +299,14 @@ const styles = StyleSheet.create({
   mealChip:       { flexDirection: 'row', alignItems: 'center', gap: 5, backgroundColor: COLORS.cream, paddingHorizontal: 10, paddingVertical: 4, borderRadius: 50 },
   chipDot:        { width: 6, height: 6, borderRadius: 3 },
   chipText:       { fontSize: 12, color: COLORS.textMuted },
+
+  actionsRow:     { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 12, paddingTop: 10, borderTopWidth: 1, borderTopColor: COLORS.border },
+  actionBtn:      { width: 34, height: 30, borderRadius: 50, alignItems: 'center', justifyContent: 'center', backgroundColor: COLORS.cream },
+  actionBtnLike:  { backgroundColor: COLORS.greenMid },
+  actionBtnDislike: { backgroundColor: '#C1550A' },
+  swapBtn:        { marginLeft: 'auto', flexDirection: 'row', alignItems: 'center', gap: 5, paddingHorizontal: 12, height: 30, borderRadius: 50, backgroundColor: COLORS.greenPale, minWidth: 84, justifyContent: 'center' },
+  swapText:       { fontSize: 12, fontWeight: '600', color: COLORS.greenMid },
+  noticeText:     { fontSize: 13, color: COLORS.greenMid, marginBottom: 12, textAlign: 'center' },
 
   tipCard:        { backgroundColor: COLORS.greenDark, borderRadius: 20, padding: 18, flexDirection: 'row', gap: 14, alignItems: 'flex-start', marginTop: 8 },
   tipIcon:        { width: 38, height: 38, borderRadius: 12, backgroundColor: 'rgba(255,255,255,0.15)', alignItems: 'center', justifyContent: 'center', flexShrink: 0 },

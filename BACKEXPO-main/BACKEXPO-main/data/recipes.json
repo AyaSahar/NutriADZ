@@ -1,0 +1,2428 @@
+{
+ "_doc": "Plats et options de repas. Quantités en grammes d'ingrédient cru pour 1 portion. sel_g = sel ajouté à la cuisson par portion (réduit automatiquement pour les profils hyposodés). groupe = au plus une option par groupe et par repas.",
+ "recettes": [
+  {
+   "id": "chorba_frik",
+   "nom": "Chorba frik",
+   "type": "plat",
+   "repas": [
+    "dejeuner",
+    "diner"
+   ],
+   "temps_min": 50,
+   "sel_g": 1.2,
+   "tags": [
+    "soupe",
+    "traditionnel",
+    "viande"
+   ],
+   "ingredients": [
+    {
+     "food_id": "agneau_hache",
+     "g": 40
+    },
+    {
+     "food_id": "frik",
+     "g": 30
+    },
+    {
+     "food_id": "tomates",
+     "g": 80
+    },
+    {
+     "food_id": "concentre_tomate",
+     "g": 10
+    },
+    {
+     "food_id": "oignons",
+     "g": 30
+    },
+    {
+     "food_id": "pois_chiches",
+     "g": 15
+    },
+    {
+     "food_id": "celeri",
+     "g": 15
+    },
+    {
+     "food_id": "carottes",
+     "g": 30
+    },
+    {
+     "food_id": "coriandre",
+     "g": 5
+    },
+    {
+     "food_id": "huile",
+     "g": 8
+    }
+   ]
+  },
+  {
+   "id": "harira",
+   "nom": "Harira aux lentilles et pois chiches",
+   "type": "plat",
+   "repas": [
+    "dejeuner",
+    "diner"
+   ],
+   "temps_min": 45,
+   "sel_g": 1.1,
+   "tags": [
+    "soupe",
+    "traditionnel",
+    "vegetarien",
+    "legumineuse"
+   ],
+   "ingredients": [
+    {
+     "food_id": "lentilles",
+     "g": 25
+    },
+    {
+     "food_id": "pois_chiches",
+     "g": 20
+    },
+    {
+     "food_id": "tomates",
+     "g": 80
+    },
+    {
+     "food_id": "vermicelle",
+     "g": 15
+    },
+    {
+     "food_id": "oignons",
+     "g": 30
+    },
+    {
+     "food_id": "celeri",
+     "g": 15
+    },
+    {
+     "food_id": "coriandre",
+     "g": 5
+    },
+    {
+     "food_id": "huile",
+     "g": 7
+    }
+   ]
+  },
+  {
+   "id": "loubia",
+   "nom": "Loubia (haricots blancs en sauce)",
+   "type": "plat",
+   "repas": [
+    "dejeuner",
+    "diner"
+   ],
+   "temps_min": 60,
+   "sel_g": 1.2,
+   "tags": [
+    "traditionnel",
+    "vegetarien",
+    "legumineuse"
+   ],
+   "ingredients": [
+    {
+     "food_id": "haricots_blancs",
+     "g": 80
+    },
+    {
+     "food_id": "tomates",
+     "g": 60
+    },
+    {
+     "food_id": "concentre_tomate",
+     "g": 10
+    },
+    {
+     "food_id": "oignons",
+     "g": 30
+    },
+    {
+     "food_id": "ail",
+     "g": 5
+    },
+    {
+     "food_id": "huile",
+     "g": 10
+    }
+   ]
+  },
+  {
+   "id": "adess",
+   "nom": "Adess (lentilles en sauce)",
+   "type": "plat",
+   "repas": [
+    "dejeuner",
+    "diner"
+   ],
+   "temps_min": 35,
+   "sel_g": 1.1,
+   "tags": [
+    "traditionnel",
+    "vegetarien",
+    "legumineuse"
+   ],
+   "ingredients": [
+    {
+     "food_id": "lentilles",
+     "g": 80
+    },
+    {
+     "food_id": "tomates",
+     "g": 60
+    },
+    {
+     "food_id": "carottes",
+     "g": 40
+    },
+    {
+     "food_id": "pommes_de_terre",
+     "g": 60
+    },
+    {
+     "food_id": "oignons",
+     "g": 30
+    },
+    {
+     "food_id": "ail",
+     "g": 5
+    },
+    {
+     "food_id": "huile",
+     "g": 10
+    }
+   ]
+  },
+  {
+   "id": "couscous_poulet",
+   "nom": "Couscous au poulet et légumes",
+   "type": "plat",
+   "repas": [
+    "dejeuner",
+    "diner"
+   ],
+   "temps_min": 75,
+   "sel_g": 1.3,
+   "tags": [
+    "traditionnel",
+    "volaille"
+   ],
+   "ingredients": [
+    {
+     "food_id": "semoule",
+     "g": 90
+    },
+    {
+     "food_id": "poulet_cuisse",
+     "g": 100
+    },
+    {
+     "food_id": "carottes",
+     "g": 60
+    },
+    {
+     "food_id": "courgettes",
+     "g": 60
+    },
+    {
+     "food_id": "navet",
+     "g": 50
+    },
+    {
+     "food_id": "pois_chiches",
+     "g": 20
+    },
+    {
+     "food_id": "tomates",
+     "g": 40
+    },
+    {
+     "food_id": "oignons",
+     "g": 30
+    },
+    {
+     "food_id": "huile",
+     "g": 10
+    }
+   ]
+  },
+  {
+   "id": "couscous_legumes",
+   "nom": "Couscous aux légumes",
+   "type": "plat",
+   "repas": [
+    "dejeuner",
+    "diner"
+   ],
+   "temps_min": 70,
+   "sel_g": 1.2,
+   "tags": [
+    "traditionnel",
+    "vegetarien",
+    "legumineuse"
+   ],
+   "ingredients": [
+    {
+     "food_id": "semoule",
+     "g": 90
+    },
+    {
+     "food_id": "pois_chiches",
+     "g": 35
+    },
+    {
+     "food_id": "carottes",
+     "g": 60
+    },
+    {
+     "food_id": "courgettes",
+     "g": 70
+    },
+    {
+     "food_id": "navet",
+     "g": 50
+    },
+    {
+     "food_id": "potiron",
+     "g": 60
+    },
+    {
+     "food_id": "oignons",
+     "g": 30
+    },
+    {
+     "food_id": "huile",
+     "g": 12
+    }
+   ]
+  },
+  {
+   "id": "berkoukes_poulet",
+   "nom": "Berkoukes au poulet",
+   "type": "plat",
+   "repas": [
+    "dejeuner",
+    "diner"
+   ],
+   "temps_min": 50,
+   "sel_g": 1.2,
+   "tags": [
+    "traditionnel",
+    "volaille"
+   ],
+   "ingredients": [
+    {
+     "food_id": "berkoukes",
+     "g": 80
+    },
+    {
+     "food_id": "poulet_cuisse",
+     "g": 80
+    },
+    {
+     "food_id": "tomates",
+     "g": 60
+    },
+    {
+     "food_id": "petits_pois",
+     "g": 40
+    },
+    {
+     "food_id": "carottes",
+     "g": 40
+    },
+    {
+     "food_id": "oignons",
+     "g": 30
+    },
+    {
+     "food_id": "huile",
+     "g": 10
+    }
+   ]
+  },
+  {
+   "id": "dolma_courgettes",
+   "nom": "Dolma de courgettes farcies",
+   "type": "plat",
+   "repas": [
+    "dejeuner",
+    "diner"
+   ],
+   "temps_min": 60,
+   "sel_g": 1.0,
+   "tags": [
+    "traditionnel",
+    "viande"
+   ],
+   "ingredients": [
+    {
+     "food_id": "courgettes",
+     "g": 200
+    },
+    {
+     "food_id": "boeuf_hache",
+     "g": 70
+    },
+    {
+     "food_id": "riz",
+     "g": 20
+    },
+    {
+     "food_id": "oignons",
+     "g": 20
+    },
+    {
+     "food_id": "tomates",
+     "g": 50
+    },
+    {
+     "food_id": "persil",
+     "g": 5
+    },
+    {
+     "food_id": "huile",
+     "g": 8
+    }
+   ]
+  },
+  {
+   "id": "jelbana",
+   "nom": "Jelbana (tajine de petits pois au poulet)",
+   "type": "plat",
+   "repas": [
+    "dejeuner",
+    "diner"
+   ],
+   "temps_min": 50,
+   "sel_g": 1.0,
+   "tags": [
+    "traditionnel",
+    "volaille"
+   ],
+   "ingredients": [
+    {
+     "food_id": "petits_pois",
+     "g": 120
+    },
+    {
+     "food_id": "poulet_cuisse",
+     "g": 90
+    },
+    {
+     "food_id": "pommes_de_terre",
+     "g": 80
+    },
+    {
+     "food_id": "carottes",
+     "g": 40
+    },
+    {
+     "food_id": "oignons",
+     "g": 30
+    },
+    {
+     "food_id": "huile",
+     "g": 10
+    }
+   ]
+  },
+  {
+   "id": "tajine_zitoune",
+   "nom": "Tajine zitoune (poulet aux olives)",
+   "type": "plat",
+   "repas": [
+    "dejeuner",
+    "diner"
+   ],
+   "temps_min": 50,
+   "sel_g": 0.6,
+   "tags": [
+    "traditionnel",
+    "volaille"
+   ],
+   "ingredients": [
+    {
+     "food_id": "poulet_blanc",
+     "g": 120
+    },
+    {
+     "food_id": "olives",
+     "g": 30
+    },
+    {
+     "food_id": "carottes",
+     "g": 60
+    },
+    {
+     "food_id": "pommes_de_terre",
+     "g": 60
+    },
+    {
+     "food_id": "oignons",
+     "g": 30
+    },
+    {
+     "food_id": "citron",
+     "g": 10
+    },
+    {
+     "food_id": "huile",
+     "g": 10
+    }
+   ]
+  },
+  {
+   "id": "sardines_grillees",
+   "nom": "Sardines grillées, pommes de terre et salade",
+   "type": "plat",
+   "repas": [
+    "dejeuner",
+    "diner"
+   ],
+   "temps_min": 30,
+   "sel_g": 0.8,
+   "tags": [
+    "poisson"
+   ],
+   "ingredients": [
+    {
+     "food_id": "sardines",
+     "g": 150
+    },
+    {
+     "food_id": "pommes_de_terre",
+     "g": 120
+    },
+    {
+     "food_id": "tomates",
+     "g": 60
+    },
+    {
+     "food_id": "oignons",
+     "g": 15
+    },
+    {
+     "food_id": "citron",
+     "g": 10
+    },
+    {
+     "food_id": "huile_olive",
+     "g": 8
+    },
+    {
+     "food_id": "persil",
+     "g": 5
+    }
+   ]
+  },
+  {
+   "id": "merlan_four",
+   "nom": "Merlan au four aux légumes",
+   "type": "plat",
+   "repas": [
+    "dejeuner",
+    "diner"
+   ],
+   "temps_min": 40,
+   "sel_g": 0.8,
+   "tags": [
+    "poisson"
+   ],
+   "ingredients": [
+    {
+     "food_id": "merlan",
+     "g": 150
+    },
+    {
+     "food_id": "pommes_de_terre",
+     "g": 120
+    },
+    {
+     "food_id": "tomates",
+     "g": 60
+    },
+    {
+     "food_id": "poivrons_verts",
+     "g": 50
+    },
+    {
+     "food_id": "oignons",
+     "g": 20
+    },
+    {
+     "food_id": "citron",
+     "g": 10
+    },
+    {
+     "food_id": "huile_olive",
+     "g": 10
+    }
+   ]
+  },
+  {
+   "id": "maquereau_haricots",
+   "nom": "Maquereau grillé et haricots verts",
+   "type": "plat",
+   "repas": [
+    "dejeuner",
+    "diner"
+   ],
+   "temps_min": 30,
+   "sel_g": 0.8,
+   "tags": [
+    "poisson"
+   ],
+   "ingredients": [
+    {
+     "food_id": "maquereau",
+     "g": 130
+    },
+    {
+     "food_id": "haricots_verts",
+     "g": 150
+    },
+    {
+     "food_id": "pommes_de_terre",
+     "g": 80
+    },
+    {
+     "food_id": "huile_olive",
+     "g": 6
+    }
+   ]
+  },
+  {
+   "id": "omelette_pdt",
+   "nom": "Omelette aux pommes de terre et persil",
+   "type": "plat",
+   "repas": [
+    "dejeuner",
+    "diner"
+   ],
+   "temps_min": 20,
+   "sel_g": 0.7,
+   "tags": [
+    "oeufs",
+    "rapide"
+   ],
+   "ingredients": [
+    {
+     "food_id": "oeufs",
+     "g": 120
+    },
+    {
+     "food_id": "pommes_de_terre",
+     "g": 120
+    },
+    {
+     "food_id": "oignons",
+     "g": 20
+    },
+    {
+     "food_id": "persil",
+     "g": 5
+    },
+    {
+     "food_id": "huile",
+     "g": 8
+    }
+   ]
+  },
+  {
+   "id": "chakchouka",
+   "nom": "Chakchouka aux œufs",
+   "type": "plat",
+   "repas": [
+    "dejeuner",
+    "diner"
+   ],
+   "temps_min": 25,
+   "sel_g": 0.8,
+   "tags": [
+    "traditionnel",
+    "oeufs",
+    "rapide"
+   ],
+   "ingredients": [
+    {
+     "food_id": "poivrons_verts",
+     "g": 80
+    },
+    {
+     "food_id": "poivrons_rouges",
+     "g": 60
+    },
+    {
+     "food_id": "tomates",
+     "g": 150
+    },
+    {
+     "food_id": "oeufs",
+     "g": 100
+    },
+    {
+     "food_id": "oignons",
+     "g": 30
+    },
+    {
+     "food_id": "ail",
+     "g": 4
+    },
+    {
+     "food_id": "huile_olive",
+     "g": 10
+    }
+   ]
+  },
+  {
+   "id": "riz_poulet",
+   "nom": "Riz au poulet et légumes",
+   "type": "plat",
+   "repas": [
+    "dejeuner",
+    "diner"
+   ],
+   "temps_min": 35,
+   "sel_g": 1.0,
+   "tags": [
+    "volaille"
+   ],
+   "ingredients": [
+    {
+     "food_id": "riz",
+     "g": 70
+    },
+    {
+     "food_id": "poulet_blanc",
+     "g": 100
+    },
+    {
+     "food_id": "carottes",
+     "g": 50
+    },
+    {
+     "food_id": "petits_pois",
+     "g": 50
+    },
+    {
+     "food_id": "oignons",
+     "g": 25
+    },
+    {
+     "food_id": "huile",
+     "g": 8
+    }
+   ]
+  },
+  {
+   "id": "pates_thon",
+   "nom": "Pâtes à la sauce tomate et au thon",
+   "type": "plat",
+   "repas": [
+    "dejeuner",
+    "diner"
+   ],
+   "temps_min": 20,
+   "sel_g": 0.8,
+   "tags": [
+    "poisson",
+    "rapide"
+   ],
+   "ingredients": [
+    {
+     "food_id": "pates",
+     "g": 90
+    },
+    {
+     "food_id": "thon",
+     "g": 60
+    },
+    {
+     "food_id": "tomates",
+     "g": 100
+    },
+    {
+     "food_id": "concentre_tomate",
+     "g": 10
+    },
+    {
+     "food_id": "oignons",
+     "g": 20
+    },
+    {
+     "food_id": "ail",
+     "g": 3
+    },
+    {
+     "food_id": "huile_olive",
+     "g": 8
+    }
+   ]
+  },
+  {
+   "id": "chou_fleur_sauce_blanche",
+   "nom": "Chou-fleur en sauce blanche gratiné",
+   "type": "plat",
+   "repas": [
+    "dejeuner",
+    "diner"
+   ],
+   "temps_min": 40,
+   "sel_g": 0.7,
+   "tags": [
+    "vegetarien",
+    "oeufs"
+   ],
+   "ingredients": [
+    {
+     "food_id": "chou_fleur",
+     "g": 200
+    },
+    {
+     "food_id": "oeufs",
+     "g": 50
+    },
+    {
+     "food_id": "lait",
+     "g": 80
+    },
+    {
+     "food_id": "farine_ble",
+     "g": 10
+    },
+    {
+     "food_id": "fromage_fondu",
+     "g": 15
+    },
+    {
+     "food_id": "huile",
+     "g": 6
+    }
+   ]
+  },
+  {
+   "id": "bourani",
+   "nom": "Bourani (aubergines et pois chiches)",
+   "type": "plat",
+   "repas": [
+    "dejeuner",
+    "diner"
+   ],
+   "temps_min": 45,
+   "sel_g": 1.0,
+   "tags": [
+    "traditionnel",
+    "vegetarien",
+    "legumineuse"
+   ],
+   "ingredients": [
+    {
+     "food_id": "aubergines",
+     "g": 200
+    },
+    {
+     "food_id": "pois_chiches",
+     "g": 40
+    },
+    {
+     "food_id": "tomates",
+     "g": 100
+    },
+    {
+     "food_id": "oignons",
+     "g": 20
+    },
+    {
+     "food_id": "ail",
+     "g": 5
+    },
+    {
+     "food_id": "huile",
+     "g": 15
+    }
+   ]
+  },
+  {
+   "id": "marqa_gombo",
+   "nom": "Marqa au gombo et à la viande",
+   "type": "plat",
+   "repas": [
+    "dejeuner",
+    "diner"
+   ],
+   "temps_min": 60,
+   "sel_g": 1.0,
+   "tags": [
+    "traditionnel",
+    "viande"
+   ],
+   "ingredients": [
+    {
+     "food_id": "gombo",
+     "g": 150
+    },
+    {
+     "food_id": "boeuf_hache",
+     "g": 60
+    },
+    {
+     "food_id": "tomates",
+     "g": 80
+    },
+    {
+     "food_id": "oignons",
+     "g": 30
+    },
+    {
+     "food_id": "huile",
+     "g": 10
+    }
+   ]
+  },
+  {
+   "id": "loubia_khadra",
+   "nom": "Haricots verts en sauce au poulet",
+   "type": "plat",
+   "repas": [
+    "dejeuner",
+    "diner"
+   ],
+   "temps_min": 45,
+   "sel_g": 1.0,
+   "tags": [
+    "traditionnel",
+    "volaille"
+   ],
+   "ingredients": [
+    {
+     "food_id": "haricots_verts",
+     "g": 180
+    },
+    {
+     "food_id": "poulet_cuisse",
+     "g": 80
+    },
+    {
+     "food_id": "tomates",
+     "g": 60
+    },
+    {
+     "food_id": "pommes_de_terre",
+     "g": 60
+    },
+    {
+     "food_id": "oignons",
+     "g": 25
+    },
+    {
+     "food_id": "huile",
+     "g": 10
+    }
+   ]
+  },
+  {
+   "id": "mechouia_oeufs",
+   "nom": "Salade méchouia aux œufs et thon",
+   "type": "plat",
+   "repas": [
+    "dejeuner",
+    "diner"
+   ],
+   "temps_min": 30,
+   "sel_g": 0.6,
+   "tags": [
+    "traditionnel",
+    "oeufs",
+    "poisson"
+   ],
+   "ingredients": [
+    {
+     "food_id": "poivrons_verts",
+     "g": 120
+    },
+    {
+     "food_id": "tomates",
+     "g": 120
+    },
+    {
+     "food_id": "piment_vert",
+     "g": 10
+    },
+    {
+     "food_id": "ail",
+     "g": 4
+    },
+    {
+     "food_id": "huile_olive",
+     "g": 10
+    },
+    {
+     "food_id": "oeufs",
+     "g": 60
+    },
+    {
+     "food_id": "thon",
+     "g": 30
+    }
+   ]
+  },
+  {
+   "id": "hssa_legumes",
+   "nom": "Soupe de légumes au poulet",
+   "type": "plat",
+   "repas": [
+    "dejeuner",
+    "diner"
+   ],
+   "temps_min": 35,
+   "sel_g": 1.0,
+   "tags": [
+    "soupe",
+    "volaille"
+   ],
+   "ingredients": [
+    {
+     "food_id": "potiron",
+     "g": 120
+    },
+    {
+     "food_id": "carottes",
+     "g": 60
+    },
+    {
+     "food_id": "pommes_de_terre",
+     "g": 80
+    },
+    {
+     "food_id": "courgettes",
+     "g": 80
+    },
+    {
+     "food_id": "oignons",
+     "g": 30
+    },
+    {
+     "food_id": "poulet_blanc",
+     "g": 50
+    },
+    {
+     "food_id": "vermicelle",
+     "g": 15
+    },
+    {
+     "food_id": "huile",
+     "g": 6
+    }
+   ]
+  },
+  {
+   "id": "soupe_pois_casses",
+   "nom": "Soupe de pois cassés au cumin",
+   "type": "plat",
+   "repas": [
+    "dejeuner",
+    "diner"
+   ],
+   "temps_min": 45,
+   "sel_g": 1.0,
+   "tags": [
+    "soupe",
+    "vegetarien",
+    "legumineuse"
+   ],
+   "ingredients": [
+    {
+     "food_id": "pois_casses",
+     "g": 70
+    },
+    {
+     "food_id": "carottes",
+     "g": 40
+    },
+    {
+     "food_id": "pommes_de_terre",
+     "g": 60
+    },
+    {
+     "food_id": "oignons",
+     "g": 30
+    },
+    {
+     "food_id": "ail",
+     "g": 4
+    },
+    {
+     "food_id": "huile_olive",
+     "g": 8
+    }
+   ]
+  },
+  {
+   "id": "bissara",
+   "nom": "Bissara (purée de fèves)",
+   "type": "plat",
+   "repas": [
+    "dejeuner",
+    "diner"
+   ],
+   "temps_min": 40,
+   "sel_g": 1.0,
+   "tags": [
+    "traditionnel",
+    "vegetarien",
+    "legumineuse",
+    "soupe"
+   ],
+   "ingredients": [
+    {
+     "food_id": "feves",
+     "g": 80
+    },
+    {
+     "food_id": "ail",
+     "g": 6
+    },
+    {
+     "food_id": "huile_olive",
+     "g": 10
+    },
+    {
+     "food_id": "citron",
+     "g": 5
+    }
+   ]
+  },
+  {
+   "id": "foie_sauce",
+   "nom": "Foie de volaille en sauce et pommes de terre",
+   "type": "plat",
+   "repas": [
+    "dejeuner",
+    "diner"
+   ],
+   "temps_min": 30,
+   "sel_g": 0.8,
+   "tags": [
+    "volaille",
+    "abats"
+   ],
+   "ingredients": [
+    {
+     "food_id": "foie_volaille",
+     "g": 110
+    },
+    {
+     "food_id": "oignons",
+     "g": 40
+    },
+    {
+     "food_id": "tomates",
+     "g": 60
+    },
+    {
+     "food_id": "pommes_de_terre",
+     "g": 120
+    },
+    {
+     "food_id": "huile",
+     "g": 8
+    }
+   ]
+  },
+  {
+   "id": "epinards_pois_chiches",
+   "nom": "Épinards aux pois chiches",
+   "type": "plat",
+   "repas": [
+    "dejeuner",
+    "diner"
+   ],
+   "temps_min": 30,
+   "sel_g": 0.9,
+   "tags": [
+    "vegetarien",
+    "legumineuse"
+   ],
+   "ingredients": [
+    {
+     "food_id": "epinards",
+     "g": 200
+    },
+    {
+     "food_id": "pois_chiches",
+     "g": 50
+    },
+    {
+     "food_id": "tomates",
+     "g": 50
+    },
+    {
+     "food_id": "oignons",
+     "g": 30
+    },
+    {
+     "food_id": "ail",
+     "g": 5
+    },
+    {
+     "food_id": "huile_olive",
+     "g": 10
+    }
+   ]
+  },
+  {
+   "id": "tbikha",
+   "nom": "Tbikha (légumes mijotés aux pois chiches)",
+   "type": "plat",
+   "repas": [
+    "dejeuner",
+    "diner"
+   ],
+   "temps_min": 40,
+   "sel_g": 1.0,
+   "tags": [
+    "traditionnel",
+    "vegetarien",
+    "legumineuse"
+   ],
+   "ingredients": [
+    {
+     "food_id": "courgettes",
+     "g": 120
+    },
+    {
+     "food_id": "carottes",
+     "g": 60
+    },
+    {
+     "food_id": "navet",
+     "g": 60
+    },
+    {
+     "food_id": "pommes_de_terre",
+     "g": 80
+    },
+    {
+     "food_id": "pois_chiches",
+     "g": 30
+    },
+    {
+     "food_id": "tomates",
+     "g": 60
+    },
+    {
+     "food_id": "oignons",
+     "g": 30
+    },
+    {
+     "food_id": "huile",
+     "g": 10
+    }
+   ]
+  },
+  {
+   "id": "frik_poulet",
+   "nom": "Frik aux légumes et au poulet",
+   "type": "plat",
+   "repas": [
+    "dejeuner",
+    "diner"
+   ],
+   "temps_min": 40,
+   "sel_g": 1.0,
+   "tags": [
+    "traditionnel",
+    "volaille"
+   ],
+   "ingredients": [
+    {
+     "food_id": "frik",
+     "g": 70
+    },
+    {
+     "food_id": "poulet_cuisse",
+     "g": 70
+    },
+    {
+     "food_id": "carottes",
+     "g": 50
+    },
+    {
+     "food_id": "courgettes",
+     "g": 60
+    },
+    {
+     "food_id": "tomates",
+     "g": 50
+    },
+    {
+     "food_id": "oignons",
+     "g": 25
+    },
+    {
+     "food_id": "huile",
+     "g": 8
+    }
+   ]
+  },
+  {
+   "id": "orge_legumes",
+   "nom": "Orge perlé aux légumes et pois chiches",
+   "type": "plat",
+   "repas": [
+    "dejeuner",
+    "diner"
+   ],
+   "temps_min": 45,
+   "sel_g": 1.0,
+   "tags": [
+    "vegetarien",
+    "legumineuse"
+   ],
+   "ingredients": [
+    {
+     "food_id": "orge_perle",
+     "g": 70
+    },
+    {
+     "food_id": "pois_chiches",
+     "g": 30
+    },
+    {
+     "food_id": "carottes",
+     "g": 50
+    },
+    {
+     "food_id": "courgettes",
+     "g": 60
+    },
+    {
+     "food_id": "tomates",
+     "g": 50
+    },
+    {
+     "food_id": "oignons",
+     "g": 25
+    },
+    {
+     "food_id": "huile",
+     "g": 8
+    }
+   ]
+  },
+  {
+   "id": "boeuf_grille",
+   "nom": "Bœuf grillé, pommes de terre et salade",
+   "type": "plat",
+   "repas": [
+    "dejeuner",
+    "diner"
+   ],
+   "temps_min": 25,
+   "sel_g": 0.8,
+   "tags": [
+    "viande",
+    "rapide"
+   ],
+   "ingredients": [
+    {
+     "food_id": "filet_boeuf",
+     "g": 120
+    },
+    {
+     "food_id": "pommes_de_terre",
+     "g": 120
+    },
+    {
+     "food_id": "laitue",
+     "g": 60
+    },
+    {
+     "food_id": "tomates",
+     "g": 60
+    },
+    {
+     "food_id": "concombre",
+     "g": 60
+    },
+    {
+     "food_id": "huile_olive",
+     "g": 10
+    }
+   ]
+  },
+  {
+   "id": "kefta_riz",
+   "nom": "Kefta en sauce tomate et riz",
+   "type": "plat",
+   "repas": [
+    "dejeuner",
+    "diner"
+   ],
+   "temps_min": 40,
+   "sel_g": 1.0,
+   "tags": [
+    "traditionnel",
+    "viande"
+   ],
+   "ingredients": [
+    {
+     "food_id": "boeuf_hache",
+     "g": 90
+    },
+    {
+     "food_id": "riz",
+     "g": 60
+    },
+    {
+     "food_id": "tomates",
+     "g": 100
+    },
+    {
+     "food_id": "oignons",
+     "g": 25
+    },
+    {
+     "food_id": "persil",
+     "g": 5
+    },
+    {
+     "food_id": "huile",
+     "g": 8
+    }
+   ]
+  },
+  {
+   "id": "poulet_roti",
+   "nom": "Poulet rôti et légumes au four",
+   "type": "plat",
+   "repas": [
+    "dejeuner",
+    "diner"
+   ],
+   "temps_min": 60,
+   "sel_g": 0.9,
+   "tags": [
+    "volaille"
+   ],
+   "ingredients": [
+    {
+     "food_id": "poulet_cuisse",
+     "g": 140
+    },
+    {
+     "food_id": "pommes_de_terre",
+     "g": 150
+    },
+    {
+     "food_id": "carottes",
+     "g": 60
+    },
+    {
+     "food_id": "oignons",
+     "g": 30
+    },
+    {
+     "food_id": "huile_olive",
+     "g": 10
+    }
+   ]
+  },
+  {
+   "id": "lentilles_pates",
+   "nom": "Lentilles et pâtes à la tomate",
+   "type": "plat",
+   "repas": [
+    "dejeuner",
+    "diner"
+   ],
+   "temps_min": 30,
+   "sel_g": 1.0,
+   "tags": [
+    "vegetarien",
+    "legumineuse",
+    "rapide"
+   ],
+   "ingredients": [
+    {
+     "food_id": "lentilles",
+     "g": 50
+    },
+    {
+     "food_id": "pates",
+     "g": 50
+    },
+    {
+     "food_id": "tomates",
+     "g": 80
+    },
+    {
+     "food_id": "oignons",
+     "g": 25
+    },
+    {
+     "food_id": "ail",
+     "g": 4
+    },
+    {
+     "food_id": "huile_olive",
+     "g": 8
+    }
+   ]
+  },
+  {
+   "id": "garantita",
+   "nom": "Garantita (flan de pois chiches)",
+   "type": "plat",
+   "repas": [
+    "dejeuner",
+    "diner"
+   ],
+   "temps_min": 35,
+   "sel_g": 0.8,
+   "tags": [
+    "traditionnel",
+    "vegetarien",
+    "legumineuse"
+   ],
+   "ingredients": [
+    {
+     "food_id": "pois_chiches",
+     "g": 70
+    },
+    {
+     "food_id": "oeufs",
+     "g": 25
+    },
+    {
+     "food_id": "huile",
+     "g": 8
+    },
+    {
+     "food_id": "pain_baguette",
+     "g": 40
+    }
+   ]
+  },
+  {
+   "id": "marqa_bayd",
+   "nom": "Œufs en sauce tomate (marqa bel bayd)",
+   "type": "plat",
+   "repas": [
+    "dejeuner",
+    "diner"
+   ],
+   "temps_min": 20,
+   "sel_g": 0.7,
+   "tags": [
+    "traditionnel",
+    "oeufs",
+    "rapide"
+   ],
+   "ingredients": [
+    {
+     "food_id": "oeufs",
+     "g": 120
+    },
+    {
+     "food_id": "tomates",
+     "g": 150
+    },
+    {
+     "food_id": "oignons",
+     "g": 30
+    },
+    {
+     "food_id": "ail",
+     "g": 3
+    },
+    {
+     "food_id": "huile",
+     "g": 8
+    }
+   ]
+  },
+  {
+   "id": "sardines_sauce",
+   "nom": "Sardines en sauce tomate et cumin",
+   "type": "plat",
+   "repas": [
+    "dejeuner",
+    "diner"
+   ],
+   "temps_min": 35,
+   "sel_g": 0.8,
+   "tags": [
+    "traditionnel",
+    "poisson"
+   ],
+   "ingredients": [
+    {
+     "food_id": "sardines",
+     "g": 150
+    },
+    {
+     "food_id": "tomates",
+     "g": 100
+    },
+    {
+     "food_id": "ail",
+     "g": 4
+    },
+    {
+     "food_id": "persil",
+     "g": 5
+    },
+    {
+     "food_id": "huile",
+     "g": 8
+    },
+    {
+     "food_id": "riz",
+     "g": 40
+    }
+   ]
+  },
+  {
+   "id": "lentilles_epinards",
+   "nom": "Lentilles aux épinards",
+   "type": "plat",
+   "repas": [
+    "dejeuner",
+    "diner"
+   ],
+   "temps_min": 30,
+   "sel_g": 0.9,
+   "tags": [
+    "vegetarien",
+    "legumineuse"
+   ],
+   "ingredients": [
+    {
+     "food_id": "lentilles",
+     "g": 70
+    },
+    {
+     "food_id": "epinards",
+     "g": 150
+    },
+    {
+     "food_id": "oignons",
+     "g": 30
+    },
+    {
+     "food_id": "ail",
+     "g": 4
+    },
+    {
+     "food_id": "huile_olive",
+     "g": 8
+    }
+   ]
+  },
+  {
+   "id": "pd_kesra_huile",
+   "nom": "Kesra, huile d'olive et olives",
+   "type": "petit_dejeuner",
+   "repas": [
+    "petit_dejeuner"
+   ],
+   "temps_min": 5,
+   "sel_g": 0,
+   "tags": [
+    "traditionnel",
+    "rapide"
+   ],
+   "ingredients": [
+    {
+     "food_id": "pain_kesra",
+     "g": 90
+    },
+    {
+     "food_id": "huile_olive",
+     "g": 10
+    },
+    {
+     "food_id": "olives",
+     "g": 15
+    }
+   ]
+  },
+  {
+   "id": "pd_avoine_lait",
+   "nom": "Bouillie d'avoine au lait et dattes",
+   "type": "petit_dejeuner",
+   "repas": [
+    "petit_dejeuner"
+   ],
+   "temps_min": 10,
+   "sel_g": 0,
+   "tags": [
+    "rapide"
+   ],
+   "ingredients": [
+    {
+     "food_id": "flocons_avoine",
+     "g": 50
+    },
+    {
+     "food_id": "lait",
+     "g": 200
+    },
+    {
+     "food_id": "dattes",
+     "g": 20
+    }
+   ]
+  },
+  {
+   "id": "pd_omelette_pain",
+   "nom": "Omelette, pain complet et tomate",
+   "type": "petit_dejeuner",
+   "repas": [
+    "petit_dejeuner"
+   ],
+   "temps_min": 10,
+   "sel_g": 0.4,
+   "tags": [
+    "oeufs",
+    "rapide"
+   ],
+   "ingredients": [
+    {
+     "food_id": "oeufs",
+     "g": 100
+    },
+    {
+     "food_id": "pain_complet",
+     "g": 60
+    },
+    {
+     "food_id": "tomates",
+     "g": 80
+    },
+    {
+     "food_id": "huile",
+     "g": 5
+    }
+   ]
+  },
+  {
+   "id": "pd_yaourt_avoine",
+   "nom": "Yaourt, flocons d'avoine et pomme",
+   "type": "petit_dejeuner",
+   "repas": [
+    "petit_dejeuner"
+   ],
+   "temps_min": 5,
+   "sel_g": 0,
+   "tags": [
+    "rapide"
+   ],
+   "ingredients": [
+    {
+     "food_id": "yaourt",
+     "g": 125
+    },
+    {
+     "food_id": "flocons_avoine",
+     "g": 40
+    },
+    {
+     "food_id": "pommes",
+     "g": 100
+    }
+   ]
+  },
+  {
+   "id": "pd_msemen_miel",
+   "nom": "Msemen et miel",
+   "type": "petit_dejeuner",
+   "repas": [
+    "petit_dejeuner"
+   ],
+   "temps_min": 20,
+   "sel_g": 0.3,
+   "tags": [
+    "traditionnel",
+    "sucre"
+   ],
+   "ingredients": [
+    {
+     "food_id": "farine_ble",
+     "g": 40
+    },
+    {
+     "food_id": "semoule_fine",
+     "g": 30
+    },
+    {
+     "food_id": "huile",
+     "g": 10
+    },
+    {
+     "food_id": "miel",
+     "g": 15
+    }
+   ]
+  },
+  {
+   "id": "pd_baghrir",
+   "nom": "Baghrir au miel et beurre",
+   "type": "petit_dejeuner",
+   "repas": [
+    "petit_dejeuner"
+   ],
+   "temps_min": 20,
+   "sel_g": 0.2,
+   "tags": [
+    "traditionnel",
+    "sucre"
+   ],
+   "ingredients": [
+    {
+     "food_id": "semoule_fine",
+     "g": 60
+    },
+    {
+     "food_id": "farine_ble",
+     "g": 15
+    },
+    {
+     "food_id": "miel",
+     "g": 15
+    },
+    {
+     "food_id": "beurre",
+     "g": 5
+    }
+   ]
+  },
+  {
+   "id": "pd_jben_pain",
+   "nom": "Jben, pain et concombre",
+   "type": "petit_dejeuner",
+   "repas": [
+    "petit_dejeuner"
+   ],
+   "temps_min": 5,
+   "sel_g": 0,
+   "tags": [
+    "rapide"
+   ],
+   "ingredients": [
+    {
+     "food_id": "jben",
+     "g": 60
+    },
+    {
+     "food_id": "pain_baguette",
+     "g": 70
+    },
+    {
+     "food_id": "concombre",
+     "g": 80
+    }
+   ]
+  },
+  {
+   "id": "pd_lait_pain_amandes",
+   "nom": "Lait, pain complet et amandes",
+   "type": "petit_dejeuner",
+   "repas": [
+    "petit_dejeuner"
+   ],
+   "temps_min": 5,
+   "sel_g": 0,
+   "tags": [
+    "rapide"
+   ],
+   "ingredients": [
+    {
+     "food_id": "lait",
+     "g": 200
+    },
+    {
+     "food_id": "pain_complet",
+     "g": 60
+    },
+    {
+     "food_id": "amandes",
+     "g": 15
+    }
+   ]
+  },
+  {
+   "id": "pd_tchicha_lait",
+   "nom": "Bouillie d'orge (tchicha) au lait",
+   "type": "petit_dejeuner",
+   "repas": [
+    "petit_dejeuner"
+   ],
+   "temps_min": 15,
+   "sel_g": 0,
+   "tags": [
+    "traditionnel"
+   ],
+   "ingredients": [
+    {
+     "food_id": "farine_orge",
+     "g": 50
+    },
+    {
+     "food_id": "lait",
+     "g": 200
+    },
+    {
+     "food_id": "miel",
+     "g": 8
+    }
+   ]
+  },
+  {
+   "id": "pd_oeufs_kesra_orange",
+   "nom": "Œufs durs, kesra et orange",
+   "type": "petit_dejeuner",
+   "repas": [
+    "petit_dejeuner"
+   ],
+   "temps_min": 12,
+   "sel_g": 0.2,
+   "tags": [
+    "oeufs"
+   ],
+   "ingredients": [
+    {
+     "food_id": "oeufs",
+     "g": 100
+    },
+    {
+     "food_id": "pain_kesra",
+     "g": 60
+    },
+    {
+     "food_id": "oranges",
+     "g": 150
+    }
+   ]
+  },
+  {
+   "id": "pd_lben_dattes",
+   "nom": "Lben, dattes et kesra",
+   "type": "petit_dejeuner",
+   "repas": [
+    "petit_dejeuner"
+   ],
+   "temps_min": 3,
+   "sel_g": 0,
+   "tags": [
+    "traditionnel",
+    "rapide"
+   ],
+   "ingredients": [
+    {
+     "food_id": "lben",
+     "g": 250
+    },
+    {
+     "food_id": "dattes",
+     "g": 30
+    },
+    {
+     "food_id": "pain_kesra",
+     "g": 60
+    }
+   ]
+  },
+  {
+   "id": "col_yaourt_noix",
+   "nom": "Yaourt nature et noix",
+   "type": "collation",
+   "repas": [
+    "collation"
+   ],
+   "temps_min": 2,
+   "sel_g": 0,
+   "tags": [
+    "rapide"
+   ],
+   "ingredients": [
+    {
+     "food_id": "yaourt",
+     "g": 125
+    },
+    {
+     "food_id": "noix",
+     "g": 10
+    }
+   ]
+  },
+  {
+   "id": "col_dattes_lait",
+   "nom": "Dattes et verre de lait",
+   "type": "collation",
+   "repas": [
+    "collation"
+   ],
+   "temps_min": 2,
+   "sel_g": 0,
+   "tags": [
+    "traditionnel",
+    "rapide"
+   ],
+   "ingredients": [
+    {
+     "food_id": "dattes",
+     "g": 30
+    },
+    {
+     "food_id": "lait",
+     "g": 150
+    }
+   ]
+  },
+  {
+   "id": "col_amandes_fruit",
+   "nom": "Pomme et amandes",
+   "type": "collation",
+   "repas": [
+    "collation"
+   ],
+   "temps_min": 2,
+   "sel_g": 0,
+   "tags": [
+    "rapide"
+   ],
+   "ingredients": [
+    {
+     "food_id": "pommes",
+     "g": 130
+    },
+    {
+     "food_id": "amandes",
+     "g": 15
+    }
+   ]
+  },
+  {
+   "id": "col_pain_jben",
+   "nom": "Pain complet et jben",
+   "type": "collation",
+   "repas": [
+    "collation"
+   ],
+   "temps_min": 3,
+   "sel_g": 0,
+   "tags": [
+    "rapide"
+   ],
+   "ingredients": [
+    {
+     "food_id": "pain_complet",
+     "g": 40
+    },
+    {
+     "food_id": "jben",
+     "g": 30
+    }
+   ]
+  },
+  {
+   "id": "col_yaourt_grec_miel",
+   "nom": "Yaourt grec et miel",
+   "type": "collation",
+   "repas": [
+    "collation"
+   ],
+   "temps_min": 2,
+   "sel_g": 0,
+   "tags": [
+    "rapide",
+    "sucre"
+   ],
+   "ingredients": [
+    {
+     "food_id": "yaourt_grec",
+     "g": 150
+    },
+    {
+     "food_id": "miel",
+     "g": 10
+    }
+   ]
+  },
+  {
+   "id": "col_cacahuetes_orange",
+   "nom": "Orange et cacahuètes",
+   "type": "collation",
+   "repas": [
+    "collation"
+   ],
+   "temps_min": 2,
+   "sel_g": 0,
+   "tags": [
+    "rapide"
+   ],
+   "ingredients": [
+    {
+     "food_id": "oranges",
+     "g": 150
+    },
+    {
+     "food_id": "cacahuetes",
+     "g": 20
+    }
+   ]
+  },
+  {
+   "id": "acc_salade_verte",
+   "nom": "Salade verte, tomate et concombre",
+   "type": "accompagnement",
+   "groupe": "salade",
+   "repas": [
+    "dejeuner",
+    "diner"
+   ],
+   "temps_min": 5,
+   "sel_g": 0.2,
+   "tags": [
+    "vegetarien",
+    "rapide"
+   ],
+   "ingredients": [
+    {
+     "food_id": "laitue",
+     "g": 80
+    },
+    {
+     "food_id": "tomates",
+     "g": 60
+    },
+    {
+     "food_id": "concombre",
+     "g": 60
+    },
+    {
+     "food_id": "huile_olive",
+     "g": 5
+    },
+    {
+     "food_id": "citron",
+     "g": 5
+    }
+   ]
+  },
+  {
+   "id": "acc_salade_carottes",
+   "nom": "Salade de carottes au cumin",
+   "type": "accompagnement",
+   "groupe": "salade",
+   "repas": [
+    "dejeuner",
+    "diner"
+   ],
+   "temps_min": 10,
+   "sel_g": 0.2,
+   "tags": [
+    "vegetarien"
+   ],
+   "ingredients": [
+    {
+     "food_id": "carottes",
+     "g": 120
+    },
+    {
+     "food_id": "huile_olive",
+     "g": 5
+    },
+    {
+     "food_id": "citron",
+     "g": 5
+    },
+    {
+     "food_id": "persil",
+     "g": 3
+    }
+   ]
+  },
+  {
+   "id": "acc_salade_betterave",
+   "nom": "Salade de betteraves",
+   "type": "accompagnement",
+   "groupe": "salade",
+   "repas": [
+    "dejeuner",
+    "diner"
+   ],
+   "temps_min": 10,
+   "sel_g": 0.2,
+   "tags": [
+    "vegetarien"
+   ],
+   "ingredients": [
+    {
+     "food_id": "betterave",
+     "g": 120
+    },
+    {
+     "food_id": "huile_olive",
+     "g": 4
+    },
+    {
+     "food_id": "persil",
+     "g": 3
+    }
+   ]
+  },
+  {
+   "id": "acc_salade_tomate",
+   "nom": "Salade tomate, concombre et oignon",
+   "type": "accompagnement",
+   "groupe": "salade",
+   "repas": [
+    "dejeuner",
+    "diner"
+   ],
+   "temps_min": 5,
+   "sel_g": 0.2,
+   "tags": [
+    "vegetarien",
+    "rapide"
+   ],
+   "ingredients": [
+    {
+     "food_id": "tomates",
+     "g": 100
+    },
+    {
+     "food_id": "concombre",
+     "g": 80
+    },
+    {
+     "food_id": "oignons",
+     "g": 15
+    },
+    {
+     "food_id": "huile_olive",
+     "g": 5
+    }
+   ]
+  },
+  {
+   "id": "acc_salade_fenouil",
+   "nom": "Salade de fenouil à l'orange",
+   "type": "accompagnement",
+   "groupe": "salade",
+   "repas": [
+    "dejeuner",
+    "diner"
+   ],
+   "temps_min": 5,
+   "sel_g": 0.1,
+   "tags": [
+    "vegetarien",
+    "rapide"
+   ],
+   "ingredients": [
+    {
+     "food_id": "fenouil",
+     "g": 100
+    },
+    {
+     "food_id": "oranges",
+     "g": 80
+    },
+    {
+     "food_id": "huile_olive",
+     "g": 4
+    }
+   ]
+  },
+  {
+   "id": "acc_brocoli",
+   "nom": "Brocoli vapeur à l'huile d'olive",
+   "type": "accompagnement",
+   "groupe": "salade",
+   "repas": [
+    "dejeuner",
+    "diner"
+   ],
+   "temps_min": 10,
+   "sel_g": 0.2,
+   "tags": [
+    "vegetarien",
+    "rapide"
+   ],
+   "ingredients": [
+    {
+     "food_id": "brocoli",
+     "g": 150
+    },
+    {
+     "food_id": "huile_olive",
+     "g": 4
+    }
+   ]
+  },
+  {
+   "id": "acc_salade_lentilles",
+   "nom": "Salade de lentilles",
+   "type": "accompagnement",
+   "groupe": "legumineuse",
+   "repas": [
+    "dejeuner",
+    "diner"
+   ],
+   "temps_min": 25,
+   "sel_g": 0.3,
+   "tags": [
+    "vegetarien",
+    "legumineuse"
+   ],
+   "ingredients": [
+    {
+     "food_id": "lentilles",
+     "g": 45
+    },
+    {
+     "food_id": "tomates",
+     "g": 40
+    },
+    {
+     "food_id": "oignons",
+     "g": 15
+    },
+    {
+     "food_id": "persil",
+     "g": 3
+    },
+    {
+     "food_id": "huile_olive",
+     "g": 5
+    },
+    {
+     "food_id": "citron",
+     "g": 5
+    }
+   ]
+  },
+  {
+   "id": "col_oeufs_durs",
+   "nom": "Œufs durs",
+   "type": "collation",
+   "repas": [
+    "collation"
+   ],
+   "temps_min": 10,
+   "sel_g": 0.1,
+   "tags": [
+    "oeufs",
+    "rapide"
+   ],
+   "ingredients": [
+    {
+     "food_id": "oeufs",
+     "g": 100
+    }
+   ]
+  },
+  {
+   "id": "col_houmous",
+   "nom": "Houmous de pois chiches et pain complet",
+   "type": "collation",
+   "repas": [
+    "collation"
+   ],
+   "temps_min": 15,
+   "sel_g": 0.2,
+   "tags": [
+    "vegetarien",
+    "legumineuse"
+   ],
+   "ingredients": [
+    {
+     "food_id": "pois_chiches",
+     "g": 35
+    },
+    {
+     "food_id": "huile_olive",
+     "g": 5
+    },
+    {
+     "food_id": "citron",
+     "g": 5
+    },
+    {
+     "food_id": "ail",
+     "g": 2
+    },
+    {
+     "food_id": "pain_complet",
+     "g": 30
+    }
+   ]
+  }
+ ],
+ "aliments_simples": {
+  "_doc": "Aliments proposés seuls en accompagnement, petit-déjeuner ou collation. portion_g = portion standard.",
+  "fruit": {
+   "portion_g": 150,
+   "types": [
+    "accompagnement",
+    "petit_dejeuner_extra",
+    "collation"
+   ]
+  },
+  "laitier": {
+   "food_ids": [
+    "yaourt",
+    "lben",
+    "lait"
+   ],
+   "portion_g": {
+    "yaourt": 125,
+    "lben": 250,
+    "lait": 200
+   },
+   "types": [
+    "accompagnement",
+    "petit_dejeuner_extra",
+    "collation"
+   ]
+  },
+  "pain": {
+   "food_ids": [
+    "pain_kesra",
+    "pain_complet",
+    "pain_baguette"
+   ],
+   "portion_g": 60,
+   "types": [
+    "accompagnement"
+   ]
+  },
+  "fruit_sec": {
+   "food_ids": [
+    "dattes",
+    "amandes",
+    "noix",
+    "figues_seches"
+   ],
+   "portion_g": {
+    "dattes": 30,
+    "amandes": 20,
+    "noix": 20,
+    "figues_seches": 30
+   },
+   "types": [
+    "collation"
+   ]
+  }
+ }
+}

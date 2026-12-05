@@ -1,0 +1,1291 @@
+[
+ {
+  "id": 1,
+  "food_id": "lentilles",
+  "nom": "Lentilles",
+  "categorie": "légumineuse",
+  "repas": [
+   "dejeuner",
+   "diner"
+  ],
+  "local": true,
+  "index_glycemique": 32,
+  "prix_ref_DA_kg": 300,
+  "fdc_id": 172420
+ },
+ {
+  "id": 2,
+  "food_id": "pois_chiches",
+  "nom": "Pois chiches secs",
+  "categorie": "légumineuse",
+  "repas": [
+   "dejeuner",
+   "diner"
+  ],
+  "local": true,
+  "index_glycemique": 28,
+  "prix_ref_DA_kg": 350,
+  "fdc_id": 173756
+ },
+ {
+  "id": 3,
+  "food_id": "semoule",
+  "nom": "Semoule grossière (couscous)",
+  "categorie": "céréale",
+  "repas": [
+   "dejeuner",
+   "diner"
+  ],
+  "local": true,
+  "index_glycemique": 65,
+  "prix_ref_DA_kg": 120,
+  "fdc_id": 169715
+ },
+ {
+  "id": 4,
+  "food_id": "semoule_fine",
+  "nom": "Semoule fine (galette)",
+  "categorie": "céréale",
+  "repas": [
+   "petit_dejeuner",
+   "dejeuner"
+  ],
+  "local": true,
+  "index_glycemique": 60,
+  "prix_ref_DA_kg": 130,
+  "fdc_id": 169715
+ },
+ {
+  "id": 5,
+  "food_id": "farine_orge",
+  "nom": "Farine d'orge",
+  "categorie": "céréale",
+  "repas": [
+   "petit_dejeuner"
+  ],
+  "local": true,
+  "index_glycemique": 35,
+  "prix_ref_DA_kg": 160,
+  "fdc_id": 169739
+ },
+ {
+  "id": 6,
+  "food_id": "carottes",
+  "nom": "Carottes",
+  "categorie": "légume",
+  "repas": [
+   "dejeuner",
+   "diner"
+  ],
+  "local": true,
+  "index_glycemique": 35,
+  "prix_ref_DA_kg": 120,
+  "fdc_id": 170393
+ },
+ {
+  "id": 7,
+  "food_id": "tomates",
+  "nom": "Tomates",
+  "categorie": "légume",
+  "repas": [
+   "dejeuner",
+   "diner"
+  ],
+  "local": true,
+  "index_glycemique": 30,
+  "prix_ref_DA_kg": 160,
+  "fdc_id": 170457
+ },
+ {
+  "id": 8,
+  "food_id": "oignons",
+  "nom": "Oignons",
+  "categorie": "légume",
+  "repas": [
+   "dejeuner",
+   "diner"
+  ],
+  "local": true,
+  "index_glycemique": 15,
+  "prix_ref_DA_kg": 100,
+  "fdc_id": 170000
+ },
+ {
+  "id": 9,
+  "food_id": "ail",
+  "nom": "Ail",
+  "categorie": "épice",
+  "repas": [
+   "dejeuner",
+   "diner"
+  ],
+  "local": true,
+  "index_glycemique": 30,
+  "prix_ref_DA_kg": 600,
+  "fdc_id": 169230
+ },
+ {
+  "id": 10,
+  "food_id": "figues_seches",
+  "nom": "Figues sèches",
+  "categorie": "fruit",
+  "repas": [
+   "petit_dejeuner"
+  ],
+  "local": true,
+  "index_glycemique": 51,
+  "prix_ref_DA_kg": 1500,
+  "fdc_id": 174665
+ },
+ {
+  "id": 11,
+  "food_id": "oranges",
+  "nom": "Oranges",
+  "categorie": "fruit",
+  "repas": [
+   "petit_dejeuner"
+  ],
+  "local": true,
+  "index_glycemique": 43,
+  "prix_ref_DA_kg": 220,
+  "fdc_id": 169097
+ },
+ {
+  "id": 12,
+  "food_id": "pasteque",
+  "nom": "Pastèque",
+  "categorie": "fruit",
+  "repas": [
+   "petit_dejeuner"
+  ],
+  "local": true,
+  "index_glycemique": 72,
+  "prix_ref_DA_kg": 80,
+  "fdc_id": 167765
+ },
+ {
+  "id": 13,
+  "food_id": "epinards",
+  "nom": "Épinards",
+  "categorie": "légume",
+  "repas": [
+   "dejeuner",
+   "diner"
+  ],
+  "local": true,
+  "index_glycemique": 15,
+  "prix_ref_DA_kg": 120,
+  "fdc_id": 168462
+ },
+ {
+  "id": 14,
+  "food_id": "courgettes",
+  "nom": "Courgettes",
+  "categorie": "légume",
+  "repas": [
+   "dejeuner",
+   "diner"
+  ],
+  "local": true,
+  "index_glycemique": 15,
+  "prix_ref_DA_kg": 90,
+  "fdc_id": 169291
+ },
+ {
+  "id": 15,
+  "food_id": "thon",
+  "nom": "Thon en conserve",
+  "categorie": "poisson",
+  "repas": [
+   "dejeuner",
+   "diner"
+  ],
+  "local": true,
+  "index_glycemique": 0,
+  "prix_ref_DA_kg": 1600,
+  "fdc_id": 173709
+ },
+ {
+  "id": 16,
+  "food_id": "oeufs",
+  "nom": "Œufs",
+  "categorie": "produit_laitier",
+  "repas": [
+   "petit_dejeuner",
+   "dejeuner"
+  ],
+  "local": true,
+  "index_glycemique": 0,
+  "prix_ref_DA_kg": 400,
+  "fdc_id": 171287
+ },
+ {
+  "id": 17,
+  "food_id": "poulet_blanc",
+  "nom": "Blanc de poulet",
+  "categorie": "viande",
+  "repas": [
+   "dejeuner",
+   "diner"
+  ],
+  "local": true,
+  "index_glycemique": 0,
+  "prix_ref_DA_kg": 1000,
+  "fdc_id": 171077
+ },
+ {
+  "id": 18,
+  "food_id": "poulet_cuisse",
+  "nom": "Cuisse de poulet",
+  "categorie": "viande",
+  "repas": [
+   "dejeuner",
+   "diner"
+  ],
+  "local": true,
+  "index_glycemique": 0,
+  "prix_ref_DA_kg": 850,
+  "fdc_id": 173627
+ },
+ {
+  "id": 19,
+  "food_id": "agneau_hache",
+  "nom": "Agneau haché",
+  "categorie": "viande",
+  "repas": [
+   "dejeuner",
+   "diner"
+  ],
+  "local": true,
+  "index_glycemique": 0,
+  "prix_ref_DA_kg": 2000,
+  "fdc_id": 174370
+ },
+ {
+  "id": 20,
+  "food_id": "boeuf_hache",
+  "nom": "Bœuf haché",
+  "categorie": "viande",
+  "repas": [
+   "dejeuner",
+   "diner"
+  ],
+  "local": true,
+  "index_glycemique": 0,
+  "prix_ref_DA_kg": 2000,
+  "fdc_id": 174036
+ },
+ {
+  "id": 21,
+  "food_id": "lait",
+  "nom": "Lait entier",
+  "categorie": "produit_laitier",
+  "repas": [
+   "petit_dejeuner"
+  ],
+  "local": true,
+  "index_glycemique": 27,
+  "prix_ref_DA_kg": 180,
+  "fdc_id": 171265
+ },
+ {
+  "id": 22,
+  "food_id": "yaourt",
+  "nom": "Yaourt nature (lben)",
+  "categorie": "produit_laitier",
+  "repas": [
+   "petit_dejeuner",
+   "diner"
+  ],
+  "local": true,
+  "index_glycemique": 36,
+  "prix_ref_DA_kg": 360,
+  "fdc_id": 171284
+ },
+ {
+  "id": 23,
+  "food_id": "huile_olive",
+  "nom": "Huile d'olive",
+  "categorie": "matière_grasse",
+  "repas": [
+   "dejeuner",
+   "diner"
+  ],
+  "local": true,
+  "index_glycemique": 0,
+  "prix_ref_DA_kg": 1200,
+  "fdc_id": 171413
+ },
+ {
+  "id": 24,
+  "food_id": "beurre",
+  "nom": "Beurre",
+  "categorie": "matière_grasse",
+  "repas": [
+   "petit_dejeuner"
+  ],
+  "local": true,
+  "index_glycemique": 0,
+  "prix_ref_DA_kg": 1600,
+  "fdc_id": 173410
+ },
+ {
+  "id": 25,
+  "food_id": "pommes_de_terre",
+  "nom": "Pommes de terre",
+  "categorie": "légume",
+  "repas": [
+   "dejeuner",
+   "diner"
+  ],
+  "local": true,
+  "index_glycemique": 65,
+  "prix_ref_DA_kg": 90,
+  "fdc_id": 170026
+ },
+ {
+  "id": 26,
+  "food_id": "riz",
+  "nom": "Riz blanc",
+  "categorie": "céréale",
+  "repas": [
+   "dejeuner",
+   "diner"
+  ],
+  "local": true,
+  "index_glycemique": 73,
+  "prix_ref_DA_kg": 220,
+  "fdc_id": 168877
+ },
+ {
+  "id": 27,
+  "food_id": "poivrons_rouges",
+  "nom": "Poivrons rouges",
+  "categorie": "légume",
+  "repas": [
+   "dejeuner",
+   "diner"
+  ],
+  "local": true,
+  "index_glycemique": 32,
+  "prix_ref_DA_kg": 180,
+  "fdc_id": 170108
+ },
+ {
+  "id": 28,
+  "food_id": "poivrons_verts",
+  "nom": "Poivrons verts",
+  "categorie": "légume",
+  "repas": [
+   "dejeuner",
+   "diner"
+  ],
+  "local": true,
+  "index_glycemique": 32,
+  "prix_ref_DA_kg": 150,
+  "fdc_id": 170427
+ },
+ {
+  "id": 29,
+  "food_id": "concombre",
+  "nom": "Concombre",
+  "categorie": "légume",
+  "repas": [
+   "dejeuner",
+   "diner"
+  ],
+  "local": true,
+  "index_glycemique": 15,
+  "prix_ref_DA_kg": 100,
+  "fdc_id": 168409
+ },
+ {
+  "id": 30,
+  "food_id": "aubergines",
+  "nom": "Aubergines",
+  "categorie": "légume",
+  "repas": [
+   "dejeuner",
+   "diner"
+  ],
+  "local": true,
+  "index_glycemique": 20,
+  "prix_ref_DA_kg": 120,
+  "fdc_id": 169228
+ },
+ {
+  "id": 31,
+  "food_id": "amandes",
+  "nom": "Amandes",
+  "categorie": "fruit_sec",
+  "repas": [
+   "petit_dejeuner"
+  ],
+  "local": true,
+  "index_glycemique": 0,
+  "prix_ref_DA_kg": 2500,
+  "fdc_id": 170567
+ },
+ {
+  "id": 32,
+  "food_id": "cacahuetes",
+  "nom": "Cacahuètes",
+  "categorie": "fruit_sec",
+  "repas": [
+   "petit_dejeuner"
+  ],
+  "local": true,
+  "index_glycemique": 14,
+  "prix_ref_DA_kg": 600,
+  "fdc_id": 172430
+ },
+ {
+  "id": 33,
+  "food_id": "farine_ble",
+  "nom": "Farine de blé",
+  "categorie": "céréale",
+  "repas": [
+   "petit_dejeuner",
+   "dejeuner"
+  ],
+  "local": true,
+  "index_glycemique": 70,
+  "prix_ref_DA_kg": 90,
+  "fdc_id": 168894
+ },
+ {
+  "id": 34,
+  "food_id": "pommes",
+  "nom": "Pommes",
+  "categorie": "fruit",
+  "repas": [
+   "petit_dejeuner"
+  ],
+  "local": true,
+  "index_glycemique": 38,
+  "prix_ref_DA_kg": 300,
+  "fdc_id": 171688
+ },
+ {
+  "id": 35,
+  "food_id": "bananes",
+  "nom": "Bananes",
+  "categorie": "fruit",
+  "repas": [
+   "petit_dejeuner"
+  ],
+  "local": true,
+  "index_glycemique": 51,
+  "prix_ref_DA_kg": 350,
+  "fdc_id": 173944
+ },
+ {
+  "id": 36,
+  "food_id": "jben",
+  "nom": "Fromage blanc (jben)",
+  "categorie": "produit_laitier",
+  "repas": [
+   "petit_dejeuner"
+  ],
+  "local": true,
+  "index_glycemique": 0,
+  "prix_ref_DA_kg": 800,
+  "fdc_id": 170851,
+  "proxy": "ricotta au lait entier (fromage frais proche)"
+ },
+ {
+  "id": 37,
+  "food_id": "yaourt_grec",
+  "nom": "Yaourt grec",
+  "categorie": "produit_laitier",
+  "repas": [
+   "petit_dejeuner"
+  ],
+  "local": false,
+  "index_glycemique": 11,
+  "prix_ref_DA_kg": 900,
+  "fdc_id": 171304
+ },
+ {
+  "id": 38,
+  "food_id": "haricots_rouges",
+  "nom": "Haricots rouges",
+  "categorie": "légumineuse",
+  "repas": [
+   "dejeuner",
+   "diner"
+  ],
+  "local": true,
+  "index_glycemique": 29,
+  "prix_ref_DA_kg": 450,
+  "fdc_id": 173744
+ },
+ {
+  "id": 39,
+  "food_id": "laitue",
+  "nom": "Laitue",
+  "categorie": "légume",
+  "repas": [
+   "dejeuner",
+   "diner"
+  ],
+  "local": true,
+  "index_glycemique": 15,
+  "prix_ref_DA_kg": 120,
+  "fdc_id": 169247
+ },
+ {
+  "id": 40,
+  "food_id": "anchois",
+  "nom": "Anchois",
+  "categorie": "poisson",
+  "repas": [
+   "dejeuner",
+   "diner"
+  ],
+  "local": true,
+  "index_glycemique": 0,
+  "prix_ref_DA_kg": 1500,
+  "fdc_id": 174183
+ },
+ {
+  "id": 41,
+  "food_id": "sucre",
+  "nom": "Sucre",
+  "categorie": "autre",
+  "repas": [
+   "petit_dejeuner"
+  ],
+  "local": true,
+  "index_glycemique": 65,
+  "prix_ref_DA_kg": 100,
+  "fdc_id": 169655
+ },
+ {
+  "id": 42,
+  "food_id": "graines_tournesol",
+  "nom": "Graines de tournesol",
+  "categorie": "fruit_sec",
+  "repas": [
+   "petit_dejeuner"
+  ],
+  "local": true,
+  "index_glycemique": 35,
+  "prix_ref_DA_kg": 800,
+  "fdc_id": 169418
+ },
+ {
+  "id": 43,
+  "food_id": "filet_boeuf",
+  "nom": "Filet de bœuf",
+  "categorie": "viande",
+  "repas": [
+   "dejeuner",
+   "diner"
+  ],
+  "local": true,
+  "index_glycemique": 0,
+  "prix_ref_DA_kg": 2400,
+  "fdc_id": 171812
+ },
+ {
+  "id": 44,
+  "food_id": "petits_pois",
+  "nom": "Petits pois",
+  "categorie": "légume",
+  "repas": [
+   "dejeuner",
+   "diner"
+  ],
+  "local": true,
+  "index_glycemique": 51,
+  "prix_ref_DA_kg": 200,
+  "fdc_id": 170419
+ },
+ {
+  "id": 45,
+  "food_id": "sardines",
+  "nom": "Sardines fraîches",
+  "categorie": "poisson",
+  "repas": [
+   "dejeuner",
+   "diner"
+  ],
+  "local": true,
+  "index_glycemique": 0,
+  "prix_ref_DA_kg": 400,
+  "fdc_id": 175116,
+  "proxy": "hareng atlantique cru (poisson gras proche de la sardine fraîche)"
+ },
+ {
+  "id": 46,
+  "food_id": "merlan",
+  "nom": "Merlan frais",
+  "categorie": "poisson",
+  "repas": [
+   "dejeuner",
+   "diner"
+  ],
+  "local": true,
+  "index_glycemique": 0,
+  "prix_ref_DA_kg": 600,
+  "fdc_id": 173713
+ },
+ {
+  "id": 47,
+  "food_id": "pain_kesra",
+  "nom": "Pain kesra (galette)",
+  "categorie": "céréale",
+  "repas": [
+   "petit_dejeuner"
+  ],
+  "local": true,
+  "index_glycemique": 70,
+  "prix_ref_DA_kg": 180,
+  "composite": {
+   "description": "galette de semoule : 62% semoule, 4% huile d'olive, 1% sel, reste eau",
+   "parts": [
+    {
+     "food_id": "semoule",
+     "fraction": 0.62
+    },
+    {
+     "food_id": "huile_olive",
+     "fraction": 0.04
+    }
+   ],
+   "sodium_ajoute_mg": 390
+  }
+ },
+ {
+  "id": 48,
+  "food_id": "pain_baguette",
+  "nom": "Pain baguette",
+  "categorie": "céréale",
+  "repas": [
+   "petit_dejeuner"
+  ],
+  "local": true,
+  "index_glycemique": 75,
+  "prix_ref_DA_kg": 120,
+  "fdc_id": 174924
+ },
+ {
+  "id": 49,
+  "food_id": "couscous_cuit",
+  "nom": "Couscous cuit",
+  "categorie": "céréale",
+  "repas": [
+   "dejeuner",
+   "diner"
+  ],
+  "local": true,
+  "index_glycemique": 65,
+  "prix_ref_DA_kg": 70,
+  "fdc_id": 169700
+ },
+ {
+  "id": 51,
+  "food_id": "berkoukes",
+  "nom": "Berkoukes",
+  "categorie": "céréale",
+  "repas": [
+   "dejeuner",
+   "diner"
+  ],
+  "local": true,
+  "index_glycemique": 60,
+  "prix_ref_DA_kg": 220,
+  "fdc_id": 169736,
+  "proxy": "pâtes sèches (même farine de blé dur)"
+ },
+ {
+  "id": 52,
+  "food_id": "frik",
+  "nom": "Frik (blé vert concassé)",
+  "categorie": "céréale",
+  "repas": [
+   "dejeuner",
+   "diner"
+  ],
+  "local": true,
+  "index_glycemique": 43,
+  "prix_ref_DA_kg": 400,
+  "fdc_id": 170688,
+  "proxy": "boulgour sec (blé dur concassé)"
+ },
+ {
+  "id": 53,
+  "food_id": "navet",
+  "nom": "Navet",
+  "categorie": "légume",
+  "repas": [
+   "dejeuner",
+   "diner"
+  ],
+  "local": true,
+  "index_glycemique": 30,
+  "prix_ref_DA_kg": 100,
+  "fdc_id": 170465
+ },
+ {
+  "id": 54,
+  "food_id": "celeri",
+  "nom": "Céleri",
+  "categorie": "légume",
+  "repas": [
+   "dejeuner",
+   "diner"
+  ],
+  "local": true,
+  "index_glycemique": 35,
+  "prix_ref_DA_kg": 150,
+  "fdc_id": 169988
+ },
+ {
+  "id": 55,
+  "food_id": "potiron",
+  "nom": "Potiron",
+  "categorie": "légume",
+  "repas": [
+   "dejeuner",
+   "diner"
+  ],
+  "local": true,
+  "index_glycemique": 65,
+  "prix_ref_DA_kg": 100,
+  "fdc_id": 168448
+ },
+ {
+  "id": 56,
+  "food_id": "dattes",
+  "nom": "Dattes Deglet Nour",
+  "categorie": "fruit",
+  "repas": [
+   "petit_dejeuner"
+  ],
+  "local": true,
+  "index_glycemique": 50,
+  "prix_ref_DA_kg": 600,
+  "fdc_id": 171726
+ },
+ {
+  "id": 57,
+  "food_id": "raisins_secs",
+  "nom": "Raisins secs",
+  "categorie": "fruit",
+  "repas": [
+   "petit_dejeuner"
+  ],
+  "local": true,
+  "index_glycemique": 64,
+  "prix_ref_DA_kg": 1000,
+  "fdc_id": 168165
+ },
+ {
+  "id": 58,
+  "food_id": "grenade",
+  "nom": "Grenade",
+  "categorie": "fruit",
+  "repas": [
+   "petit_dejeuner"
+  ],
+  "local": true,
+  "index_glycemique": 35,
+  "prix_ref_DA_kg": 300,
+  "fdc_id": 169134
+ },
+ {
+  "id": 59,
+  "food_id": "fromage_fondu",
+  "nom": "Fromage fondu (La Vache)",
+  "categorie": "produit_laitier",
+  "repas": [
+   "petit_dejeuner"
+  ],
+  "local": true,
+  "index_glycemique": 0,
+  "prix_ref_DA_kg": 900,
+  "fdc_id": 171290
+ },
+ {
+  "id": 60,
+  "food_id": "lben",
+  "nom": "Lben (lait fermenté)",
+  "categorie": "produit_laitier",
+  "repas": [
+   "petit_dejeuner",
+   "diner"
+  ],
+  "local": true,
+  "index_glycemique": 30,
+  "prix_ref_DA_kg": 120,
+  "fdc_id": 170874
+ },
+ {
+  "id": 61,
+  "food_id": "miel",
+  "nom": "Miel",
+  "categorie": "autre",
+  "repas": [
+   "petit_dejeuner"
+  ],
+  "local": true,
+  "index_glycemique": 55,
+  "prix_ref_DA_kg": 3000,
+  "fdc_id": 169640
+ },
+ {
+  "id": 62,
+  "food_id": "huile",
+  "nom": "Huile de table (tournesol)",
+  "categorie": "matière_grasse",
+  "repas": [
+   "dejeuner",
+   "diner"
+  ],
+  "local": true,
+  "index_glycemique": 0,
+  "prix_ref_DA_kg": 300,
+  "fdc_id": 171025
+ },
+ {
+  "id": 63,
+  "food_id": "pois_casses",
+  "nom": "Pois cassés",
+  "categorie": "légumineuse",
+  "repas": [
+   "dejeuner",
+   "diner"
+  ],
+  "local": true,
+  "index_glycemique": 22,
+  "prix_ref_DA_kg": 300,
+  "fdc_id": 172428
+ },
+ {
+  "id": 64,
+  "food_id": "feves",
+  "nom": "Fèves sèches",
+  "categorie": "légumineuse",
+  "repas": [
+   "dejeuner",
+   "diner"
+  ],
+  "local": true,
+  "index_glycemique": 40,
+  "prix_ref_DA_kg": 350,
+  "fdc_id": 175205
+ },
+ {
+  "id": 65,
+  "food_id": "flocons_avoine",
+  "nom": "Flocons d'avoine",
+  "categorie": "céréale",
+  "repas": [
+   "petit_dejeuner"
+  ],
+  "local": true,
+  "index_glycemique": 55,
+  "prix_ref_DA_kg": 450,
+  "fdc_id": 169705
+ },
+ {
+  "id": 66,
+  "food_id": "pates",
+  "nom": "Pâtes",
+  "categorie": "céréale",
+  "repas": [
+   "dejeuner",
+   "diner"
+  ],
+  "local": true,
+  "index_glycemique": 50,
+  "prix_ref_DA_kg": 160,
+  "fdc_id": 169736
+ },
+ {
+  "id": 67,
+  "food_id": "vermicelle",
+  "nom": "Vermicelle",
+  "categorie": "céréale",
+  "repas": [
+   "dejeuner",
+   "diner"
+  ],
+  "local": true,
+  "index_glycemique": 50,
+  "prix_ref_DA_kg": 180,
+  "fdc_id": 169736,
+  "proxy": "pâtes sèches (même composition)"
+ },
+ {
+  "id": 68,
+  "food_id": "haricots_verts",
+  "nom": "Haricots verts",
+  "categorie": "légume",
+  "repas": [
+   "dejeuner",
+   "diner"
+  ],
+  "local": true,
+  "index_glycemique": 15,
+  "prix_ref_DA_kg": 220,
+  "fdc_id": 169961
+ },
+ {
+  "id": 69,
+  "food_id": "chou_fleur",
+  "nom": "Chou-fleur",
+  "categorie": "légume",
+  "repas": [
+   "dejeuner",
+   "diner"
+  ],
+  "local": true,
+  "index_glycemique": 15,
+  "prix_ref_DA_kg": 120,
+  "fdc_id": 169986
+ },
+ {
+  "id": 70,
+  "food_id": "chou",
+  "nom": "Chou",
+  "categorie": "légume",
+  "repas": [
+   "dejeuner",
+   "diner"
+  ],
+  "local": true,
+  "index_glycemique": 10,
+  "prix_ref_DA_kg": 80,
+  "fdc_id": 169975
+ },
+ {
+  "id": 71,
+  "food_id": "betterave",
+  "nom": "Betterave",
+  "categorie": "légume",
+  "repas": [
+   "dejeuner",
+   "diner"
+  ],
+  "local": true,
+  "index_glycemique": 64,
+  "prix_ref_DA_kg": 100,
+  "fdc_id": 169145
+ },
+ {
+  "id": 72,
+  "food_id": "fenouil",
+  "nom": "Fenouil",
+  "categorie": "légume",
+  "repas": [
+   "dejeuner",
+   "diner"
+  ],
+  "local": true,
+  "index_glycemique": 15,
+  "prix_ref_DA_kg": 150,
+  "fdc_id": 169385
+ },
+ {
+  "id": 73,
+  "food_id": "olives",
+  "nom": "Olives",
+  "categorie": "légume",
+  "repas": [
+   "dejeuner",
+   "diner"
+  ],
+  "local": true,
+  "index_glycemique": 15,
+  "prix_ref_DA_kg": 600,
+  "fdc_id": 169094
+ },
+ {
+  "id": 74,
+  "food_id": "maquereau",
+  "nom": "Maquereau",
+  "categorie": "poisson",
+  "repas": [
+   "dejeuner",
+   "diner"
+  ],
+  "local": true,
+  "index_glycemique": 0,
+  "prix_ref_DA_kg": 700,
+  "fdc_id": 175119
+ },
+ {
+  "id": 75,
+  "food_id": "haricots_blancs",
+  "nom": "Haricots blancs secs",
+  "categorie": "légumineuse",
+  "repas": [
+   "dejeuner",
+   "diner"
+  ],
+  "local": true,
+  "index_glycemique": 31,
+  "prix_ref_DA_kg": 350,
+  "fdc_id": 175202
+ },
+ {
+  "id": 76,
+  "food_id": "brocoli",
+  "nom": "Brocoli",
+  "categorie": "légume",
+  "repas": [
+   "dejeuner",
+   "diner"
+  ],
+  "local": true,
+  "index_glycemique": 15,
+  "prix_ref_DA_kg": 250,
+  "fdc_id": 170379
+ },
+ {
+  "id": 77,
+  "food_id": "abricots",
+  "nom": "Abricots",
+  "categorie": "fruit",
+  "repas": [
+   "petit_dejeuner"
+  ],
+  "local": true,
+  "index_glycemique": 34,
+  "prix_ref_DA_kg": 250,
+  "fdc_id": 171697
+ },
+ {
+  "id": 78,
+  "food_id": "raisins",
+  "nom": "Raisins",
+  "categorie": "fruit",
+  "repas": [
+   "petit_dejeuner"
+  ],
+  "local": true,
+  "index_glycemique": 59,
+  "prix_ref_DA_kg": 300,
+  "fdc_id": 174683
+ },
+ {
+  "id": 79,
+  "food_id": "melon",
+  "nom": "Melon",
+  "categorie": "fruit",
+  "repas": [
+   "petit_dejeuner"
+  ],
+  "local": true,
+  "index_glycemique": 65,
+  "prix_ref_DA_kg": 120,
+  "fdc_id": 169092
+ },
+ {
+  "id": 80,
+  "food_id": "poires",
+  "nom": "Poires",
+  "categorie": "fruit",
+  "repas": [
+   "petit_dejeuner"
+  ],
+  "local": true,
+  "index_glycemique": 38,
+  "prix_ref_DA_kg": 350,
+  "fdc_id": 169118
+ },
+ {
+  "id": 81,
+  "food_id": "fraises",
+  "nom": "Fraises",
+  "categorie": "fruit",
+  "repas": [
+   "petit_dejeuner"
+  ],
+  "local": true,
+  "index_glycemique": 40,
+  "prix_ref_DA_kg": 400,
+  "fdc_id": 167762
+ },
+ {
+  "id": 82,
+  "food_id": "peches",
+  "nom": "Pêches",
+  "categorie": "fruit",
+  "repas": [
+   "petit_dejeuner"
+  ],
+  "local": true,
+  "index_glycemique": 42,
+  "prix_ref_DA_kg": 250,
+  "fdc_id": 169928
+ },
+ {
+  "id": 83,
+  "food_id": "citron",
+  "nom": "Jus de citron",
+  "categorie": "fruit",
+  "repas": [
+   "dejeuner",
+   "diner"
+  ],
+  "local": true,
+  "index_glycemique": 20,
+  "prix_ref_DA_kg": 200,
+  "fdc_id": 167747
+ },
+ {
+  "id": 84,
+  "food_id": "noix",
+  "nom": "Noix",
+  "categorie": "fruit_sec",
+  "repas": [
+   "petit_dejeuner"
+  ],
+  "local": true,
+  "index_glycemique": 15,
+  "prix_ref_DA_kg": 2200,
+  "fdc_id": 170187
+ },
+ {
+  "id": 85,
+  "food_id": "foie_volaille",
+  "nom": "Foie de volaille",
+  "categorie": "viande",
+  "repas": [
+   "dejeuner",
+   "diner"
+  ],
+  "local": true,
+  "index_glycemique": 0,
+  "prix_ref_DA_kg": 600,
+  "fdc_id": 171060
+ },
+ {
+  "id": 86,
+  "food_id": "orge_perle",
+  "nom": "Orge perlé",
+  "categorie": "céréale",
+  "repas": [
+   "dejeuner",
+   "diner"
+  ],
+  "local": true,
+  "index_glycemique": 28,
+  "prix_ref_DA_kg": 200,
+  "fdc_id": 170284
+ },
+ {
+  "id": 87,
+  "food_id": "farine_complete",
+  "nom": "Farine complète",
+  "categorie": "céréale",
+  "repas": [
+   "petit_dejeuner"
+  ],
+  "local": true,
+  "index_glycemique": 69,
+  "prix_ref_DA_kg": 120,
+  "fdc_id": 168893
+ },
+ {
+  "id": 88,
+  "food_id": "pain_complet",
+  "nom": "Pain complet",
+  "categorie": "céréale",
+  "repas": [
+   "petit_dejeuner"
+  ],
+  "local": true,
+  "index_glycemique": 69,
+  "prix_ref_DA_kg": 300,
+  "fdc_id": 172688
+ },
+ {
+  "id": 89,
+  "food_id": "concentre_tomate",
+  "nom": "Concentré de tomate",
+  "categorie": "légume",
+  "repas": [
+   "dejeuner",
+   "diner"
+  ],
+  "local": true,
+  "index_glycemique": 35,
+  "prix_ref_DA_kg": 500,
+  "fdc_id": 170459
+ },
+ {
+  "id": 90,
+  "food_id": "persil",
+  "nom": "Persil",
+  "categorie": "légume",
+  "repas": [
+   "dejeuner",
+   "diner"
+  ],
+  "local": true,
+  "index_glycemique": 5,
+  "prix_ref_DA_kg": 300,
+  "fdc_id": 170416
+ },
+ {
+  "id": 91,
+  "food_id": "coriandre",
+  "nom": "Coriandre",
+  "categorie": "légume",
+  "repas": [
+   "dejeuner",
+   "diner"
+  ],
+  "local": true,
+  "index_glycemique": 5,
+  "prix_ref_DA_kg": 300,
+  "fdc_id": 169997
+ },
+ {
+  "id": 92,
+  "food_id": "piment_vert",
+  "nom": "Piment vert",
+  "categorie": "légume",
+  "repas": [
+   "dejeuner",
+   "diner"
+  ],
+  "local": true,
+  "index_glycemique": 15,
+  "prix_ref_DA_kg": 200,
+  "fdc_id": 170497
+ },
+ {
+  "id": 93,
+  "food_id": "gombo",
+  "nom": "Gombo",
+  "categorie": "légume",
+  "repas": [
+   "dejeuner",
+   "diner"
+  ],
+  "local": true,
+  "index_glycemique": 20,
+  "prix_ref_DA_kg": 300,
+  "fdc_id": 169260
+ },
+ {
+  "id": 94,
+  "food_id": "artichauts",
+  "nom": "Artichauts",
+  "categorie": "légume",
+  "repas": [
+   "dejeuner",
+   "diner"
+  ],
+  "local": true,
+  "index_glycemique": 15,
+  "prix_ref_DA_kg": 250,
+  "fdc_id": 169205
+ }
+]

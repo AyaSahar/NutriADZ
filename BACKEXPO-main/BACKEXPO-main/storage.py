@@ -86,6 +86,18 @@ def init_db() -> None:
                 FOREIGN KEY(user_id) REFERENCES users(user_id)
             );
 
+            CREATE TABLE IF NOT EXISTS food_feedback (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                user_id TEXT NOT NULL,
+                option_id TEXT NOT NULL,
+                signal TEXT NOT NULL,
+                plan_id INTEGER,
+                jour INTEGER,
+                repas TEXT,
+                created_at TEXT NOT NULL
+            );
+
+            CREATE INDEX IF NOT EXISTS idx_feedback_user ON food_feedback(user_id, created_at ASC);
             CREATE INDEX IF NOT EXISTS idx_profiles_user_created_at ON profiles(user_id, created_at DESC);
             CREATE INDEX IF NOT EXISTS idx_plans_user_created_at ON weekly_plans(user_id, created_at DESC);
             CREATE INDEX IF NOT EXISTS idx_progress_user_recorded_at ON progress_entries(user_id, recorded_at ASC);
@@ -273,7 +285,7 @@ def save_progress(entry: dict[str, Any]) -> dict[str, Any]:
 
     conn = _connect()
     try:
-        _ensure_user(conn, payload["user_id"], entry.get("nom"), entry.get("ville"))
+        _ensure_user(conn, payload["user_id"], entry.get("email"), entry.get("nom"), entry.get("ville"))
         conn.execute(
             """
             INSERT INTO progress_entries (
@@ -360,3 +372,67 @@ def get_dashboard_payload(user_id: str) -> dict[str, Any]:
         "latest_plan": get_latest_plan(user_id),
         "progress": get_progress_summary(user_id),
     }
+
+
+def find_user_by_email(email: str) -> dict[str, Any] | None:
+    init_db()
+    conn = _connect()
+    try:
+        row = conn.execute(
+            "SELECT user_id, nom, email FROM users WHERE LOWER(email) = LOWER(?) ORDER BY updated_at DESC LIMIT 1",
+            (email.strip(),),
+        ).fetchone()
+        return dict(row) if row else None
+    finally:
+        conn.close()
+
+
+def save_feedback(user_id: str, option_id: str, signal: str, plan_id: int | None = None, jour: int | None = None, repas: str | None = None) -> dict[str, Any]:
+    init_db()
+    row = {"user_id": user_id, "option_id": option_id, "signal": signal, "plan_id": plan_id, "jour": jour, "repas": repas, "created_at": _utc_now()}
+    conn = _connect()
+    try:
+        conn.execute(
+            "INSERT INTO food_feedback (user_id, option_id, signal, plan_id, jour, repas, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
+            tuple(row.values()),
+        )
+        conn.commit()
+    finally:
+        conn.close()
+    return row
+
+
+def get_feedback(user_id: str | None = None) -> list[dict[str, Any]]:
+    """Feedback of one user, or of every user when user_id is None (population prior)."""
+    init_db()
+    conn = _connect()
+    try:
+        if user_id is None:
+            rows = conn.execute("SELECT user_id, option_id, signal, created_at FROM food_feedback").fetchall()
+        else:
+            rows = conn.execute(
+                "SELECT user_id, option_id, signal, created_at FROM food_feedback WHERE user_id = ? ORDER BY created_at ASC",
+                (user_id,),
+            ).fetchall()
+        return [dict(row) for row in rows]
+    finally:
+        conn.close()
+
+
+def get_calorie_targets_history(user_id: str) -> list[dict[str, Any]]:
+    """Calorie target of each saved plan, used as the planned intake by adaptive.py."""
+    init_db()
+    conn = _connect()
+    try:
+        rows = conn.execute(
+            "SELECT created_at, analysis_json FROM weekly_plans WHERE user_id = ? ORDER BY created_at ASC",
+            (user_id,),
+        ).fetchall()
+    finally:
+        conn.close()
+    history = []
+    for row in rows:
+        calories = _json_loads(row["analysis_json"], {}).get("calories_journalieres")
+        if calories:
+            history.append({"created_at": row["created_at"], "calories": float(calories)})
+    return history
